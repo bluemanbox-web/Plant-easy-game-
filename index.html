@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>植物打機王</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#06130d;color:#eafff3}
+.wrap{max-width:720px;margin:0 auto}
+header{display:flex;justify-content:space-between;align-items:center;background:#0b2a1d;border:1px solid #1f6b49;border-radius:14px;padding:10px 14px}
+h1{font-size:17px;margin:0}
+.xp{color:#7dffb2;font-weight:800}
+.bar{height:9px;background:#082116;border:1px solid #175c3e;border-radius:99px;margin:8px 0 14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#25d366,#a8ff78);transition:.3s}
+.grid{display:grid;gap:10px}
+.card{background:#0d3323;border:1px solid #1d6847;border-radius:14px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+.card.lock{opacity:.45;filter:grayscale(.7);cursor:not-allowed}
+.card.done{border-color:#7dffb2}
+.t{font-weight:800;font-size:15px;margin-bottom:3px}
+.d{font-size:12px;color:#9dd9ba}
+.b{font-size:11px;padding:4px 9px;border-radius:99px;background:#124a32;color:#8dffbe;border:1px solid #237753;white-space:nowrap}
+.screen{display:none}.screen.on{display:block}
+.box{background:#0b2a1d;border:1px solid #1f6b49;border-radius:16px;padding:15px;margin-top:10px}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:#8fd3ae;margin-bottom:8px}
+.combo{color:#ffd166;font-weight:800}
+.q{font-size:17px;line-height:1.8;font-weight:700;margin:10px 0 14px}
+.blank{display:inline-block;min-width:74px;text-align:center;padding:1px 8px;border-bottom:3px solid #5cff9d;color:#a8ff78;background:#0a2418;border-radius:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#123c2a;border:1px solid #2a8058;color:#eafff3;padding:10px 13px;border-radius:10px;font-size:14px;cursor:pointer;user-select:none}
+.opt.sel{background:#2f8f5e;border-color:#a8ff78}
+.opt.bad{animation:sh .3s;border-color:#ff6b6b;color:#ffb3b3}
+@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.act{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+button{font-family:inherit;font-size:14px;font-weight:800;border-radius:10px;padding:10px 15px;cursor:pointer;border:0}
+.main{background:linear-gradient(90deg,#22c55e,#a3e635);color:#052012}
+.main:disabled{opacity:.35}
+.ghost{background:#143d2b;color:#b7f5d1;border:1px solid #2b7a57}
+.exp{margin-top:12px;padding:10px;border-radius:10px;font-size:13px;line-height:1.6;background:#092117;border-left:4px solid #5cff9d;color:#c9ffe0;display:none}
+.toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-80px);background:#17603f;border:1px solid #7dffb2;padding:8px 14px;border-radius:99px;font-weight:800;font-size:13px;transition:.25s;z-index:50;pointer-events:none}
+.toast.on{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(2,12,7,.85);display:none;align-items:center;justify-content:center;padding:14px;z-index:60}
+.modal.on{display:flex}
+.mbox{background:#0d3323;border:1px solid #5cff9d;border-radius:18px;max-width:520px;width:100%;padding:18px;max-height:88vh;overflow:auto}
+.mbox h2{margin:0 0 6px;color:#a8ff78;font-size:19px}
+.rc{background:#092117;border:1px dashed #5cff9d;border-radius:12px;padding:10px;margin:10px 0;font-size:13px;line-height:1.6}
+.ts{background:#123c2a;border-radius:12px;padding:10px;font-size:13px;line-height:1.65;margin-bottom:12px}
+.sm{font-size:12px;color:#8fd3ae}
+.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>🌿 植物打機王</h1><div class="xp">XP: <span id="xp">0</span></div></header>
+<div class="bar"><i id="bar"></i></div>
+
+<section id="map" class="screen on">
+  <div class="row">
+    <div class="sm">每日10分鐘 · 填詞過關 · 自動存檔</div>
+    <button class="ghost" style="padding:6px 10px;font-size:12px" onclick="reset()">重置</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="game" class="screen">
+  <div class="row">
+    <button class="ghost" style="padding:7px 11px;font-size:12px" onclick="toMap()">← 返回地圖</button>
+    <div class="sm" id="lname"></div>
+  </div>
+  <div class="box">
+    <div class="meta"><span id="prog"></span><span class="combo" id="combo"></span></div>
+    <div class="q" id="qbox"></div>
+    <div class="opts" id="opts"></div>
+    <div class="act">
+      <button class="main" id="sub" onclick="submit()" disabled>過關！</button>
+      <button class="ghost" id="nxt" onclick="next()" style="display:none">繼續 ➜</button>
+    </div>
+    <div class="exp" id="exp"></div>
+  </div>
+</section>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox">
+  <h2 id="mt"></h2><div class="sm" id="ms"></div>
+  <div class="rc" id="mc"></div><div class="ts" id="mteach"></div>
+  <div class="act">
+    <button class="main" id="teachBtn" onclick="finishTeach()">我講完啦！+100 XP</button>
+    <button class="ghost" onclick="closeModal()">返地圖</button>
+  </div>
+</div></div>
+
+<script>
+const L=[
+{id:1,n:"第1關 · 苔蘚新手村",d:"建立植物母版：無水管嘅小海綿",
+ rc:"<b>苔蘚神卡：</b>無真根（得假根）、無維管束、靠整株表面吸水、孢子繁殖、受精要水、變水植物。",
+ rt:"<b>1分鐘吹水講稿：</b>「苔蘚就好似一塊會呼吸嘅海綿，冇水管所以長唔高，落雨先可以完成繁殖。乾咗會假死，遇水就復活。」",
+ qs:[
+ {q:"苔蘚冇真正嘅根，只有___幫佢固定。",o:["假根","真根","菌根","氣根"],a:"假根",e:"假根似吸盤加膠水，主要固定，唔係深根吸水。"},
+ {q:"苔蘚冇___，所以唔可以好似大樹咁長高運水。",o:["維管束","葉綠素","孢子","花粉"],a:"維管束",e:"維管束即植物輸水管；苔蘚冇，所以矮細。"},
+ {q:"苔蘚主要靠___直接吸水。",o:["整株表面","深根","花蜜","樹皮"],a:"整株表面",e:"成株表面吸水，環境濕度好重要。"},
+ {q:"苔蘚繁殖主要靠___。",o:["孢子","種子","塊莖","果實"],a:"孢子",e:"孢子似微型降落傘，隨風散播。"},
+ {q:"苔蘚受精必須要有___。",o:["水","風","昆蟲","陽光直射"],a:"水",e:"精子要游水受精，落雨潮濕先易繁殖。"},
+ {q:"苔蘚乾咗假死、遇水復活，稱為___植物。",o:["變水","常綠","落葉","水生"],a:"變水",e:"變水植物隨環境水分改變含水量。"}]},
+{id:2,n:"第2關 · 苔蘚實用Boss",d:"空氣指示、盆景保濕、泥炭蘚",
+ rc:"<b>實用神卡：</b>苔蘚=空氣污染指示物；盆景鋪面=保濕兼睇濕度；泥炭蘚=天然保水棉。",
+ rt:"<b>1分鐘吹水講稿：</b>「牆邊苔蘚茂盛通常代表濕度高、空氣二氧化硫較低；盆景鋪一層可保濕兼睇濕度；泥炭蘚吸水勁可做保水材料。」",
+ qs:[
+ {q:"想知空氣有冇污染，可以睇___生長狀況。",o:["苔蘚","仙人掌","松樹","荷花"],a:"苔蘚",e:"苔蘚對二氧化硫敏感，係天然空氣指示物。"},
+ {q:"盆景鋪苔蘚主要作用係保濕、美觀同___。",o:["指示濕度","增加花香","防蟲咬根","加快開花"],a:"指示濕度",e:"苔蘚乾濕明顯，幫你判斷幾時淋水。"},
+ {q:"泥炭蘚大量吸水，可做___材料。",o:["保水","耐火","發電","殺蟲"],a:"保水",e:"泥炭蘚細胞儲水勁，係天然保水基質。"},
+ {q:"苔蘚繁殖最理想係___環境。",o:["潮濕雨後","乾燥大風","高溫暴曬","密封無光"],a:"潮濕雨後",e:"受精要水，潮濕成功率最高。"}]},
+{id:3,n:"第3關 · 蕨類升級包",d:"加咗維管束，但生仔仍然要水",
+ rc:"<b>蕨類神卡：</b>有維管束+真根莖葉，可長高運水；但繁殖仍靠孢子、受精仍要水，所以鍾意陰濕。",
+ rt:"<b>1分鐘吹水講稿：</b>「蕨類似苔蘚升級版：有咗輸水管可長高，葉背一粒粒係孢子囊群；但生仔仍要水，所以室內種要保濕。」",
+ qs:[
+ {q:"蕨類比苔蘚多咗___，可運水同長高。",o:["維管束","假根","花蜜","果實"],a:"維管束",e:"維管束係輸水輸養分管。"},
+ {q:"蕨類有真根莖葉，但繁殖仍靠___。",o:["孢子","種子","花粉","果實"],a:"孢子",e:"蕨類唔開花結果，靠孢子繁殖。"},
+ {q:"蕨類葉背一粒粒嘅結構叫___。",o:["孢子囊群","花苞","果實","氣孔"],a:"孢子囊群",e:"孢子囊群裝滿孢子，成熟散出。"},
+ {q:"蕨類受精仍然需要___。",o:["水","風","昆蟲","低溫"],a:"水",e:"同苔蘚一樣，精子要游水受精。"},
+ {q:"室內種蕨類最怕___。",o:["乾燥","潮濕","散射光","通風"],a:"乾燥",e:"蕨類鍾意陰濕，冷氣房太乾易焦邊。"}]},
+{id:4,n:"第4關 · 松柏裸子區",d:"種子裸露，唔使等雨相親",
+ rc:"<b>裸子神卡：</b>種子裸露（球果）、靠花粉唔靠水受精、松柏針葉抗旱，常見木材/松香/松子/銀杏。",
+ rt:"<b>1分鐘吹水講稿：</b>「松樹柏樹用球果裝種子，種子裸露無果皮；靠花粉傳粉唔使等落雨，所以可上高山抗旱。」",
+ qs:[
+ {q:"裸子植物嘅種子___，無果皮包住。",o:["裸露","包喺果實","藏喺花蜜","生喺葉背"],a:"裸露",e:"裸子即種子裸露，通常生喺球果鱗片。"},
+ {q:"裸子植物靠___傳粉，唔再靠水受精。",o:["花粉","孢子","水流","根壓"],a:"花粉",e:"花粉隨風飄，擺脫對水依賴。"},
+ {q:"松柏多數有___，幫助抗旱過冬。",o:["針葉","大花瓣","肥厚果實","氣生根"],a:"針葉",e:"針葉表面積細、有蠟質，減少失水。"},
+ {q:"以下邊樣係裸子植物實用產物？",o:["松香","蘋果","辣椒","薄荷"],a:"松香",e:"松香來自松樹樹脂。"}]},
+{id:5,n:"第5關 · 花果被子場",d:"種子包喺果實，我哋食嘅多數係佢",
+ rc:"<b>被子神卡：</b>種子包喺果實入面，有花有果，傳粉同傳播效率最高；果菜香料多數係被子植物。",
+ rt:"<b>1分鐘吹水講稿：</b>「蘋果、辣椒、薄荷都係被子植物：有花吸引傳粉，有果實保護同散播種子，所以種類最多、最實用。」",
+ qs:[
+ {q:"被子植物嘅種子包喺___入面。",o:["果實","球果","孢子囊","假根"],a:"果實",e:"果皮包住種子，係被子植物最大特徵。"},
+ {q:"花主要幫植物吸引___傳粉。",o:["傳粉者","分解者","寄生者","捕食者"],a:"傳粉者",e:"顏色、氣味、花蜜吸引昆蟲雀鳥。"},
+ {q:"果實主要幫植物___種子。",o:["傳播","吸水","光合作用","呼吸"],a:"傳播",e:"果實吸引動物食或隨風水散播。"},
+ {q:"辣椒、薄荷、薑多數屬於___植物。",o:["被子","裸子","蕨類","苔蘚"],a:"被子",e:"有花有果嘅實用植物多數係被子。"},
+ {q:"淋花「見乾見濕」，最怕___。",o:["積水爛根","有散射光","通風良好","泥土微濕"],a:"積水爛根",e:"長期積水令根缺氧腐爛。"}]},
+{id:6,n:"第6關 · 終極導師擂台",d:"三大升級 + 講畀外行聽",
+ rc:"<b>終極導師卡：</b>苔蘚→蕨類=加維管束；蕨類→種子=唔靠水受精；裸子→被子=加果皮保護。",
+ rt:"<b>終極吹水講稿：</b>「植物進化三大步：加水管、種子唔使等雨、果實包住種子。記住三步就識分大類，仲可以講畀人聽。」",
+ qs:[
+ {q:"苔蘚→蕨類最大升級係有無___。",o:["維管束","葉綠素","孢子","細胞壁"],a:"維管束",e:"維管束令植物運水長高，係登陸大升級。"},
+ {q:"蕨類→種子植物最大升級係受精唔再靠___。",o:["水","風","陽光","泥土"],a:"水",e:"花粉傳粉令種子植物擺脫水受精。"},
+ {q:"裸子→被子最大升級係種子有無___包住。",o:["果皮","假根","孢子囊","氣孔"],a:"果皮",e:"果皮保護種子兼助傳播。"},
+ {q:"外行問「點解苔蘚長唔高？」，一句答：___。",o:["冇維管束","冇葉綠素","唔識開花","只食蟲"],a:"冇維管束",e:"冇輸水管運水，加表面吸水，所以矮細。"}]}
+];
+
+let S={xp:0,u:1,c:[],combo:0};
+try{const x=localStorage.getItem("plantGameSave");if(x)S=JSON.parse(x)}catch(e){}
+let li=0,qi=0,sel=null,ansd=false;
+
+function save(){try{localStorage.setItem("plantGameSave",JSON.stringify(S))}catch(e){}}
+function head(){
+  document.getElementById("xp").textContent=S.xp;
+  document.getElementById("bar").style.width=Math.min(100,S.xp/2400*100)+"%";
+}
+function drawMap(){
+  const g=document.getElementById("grid");g.innerHTML="";
+  L.forEach((lv,i)=>{
+    const ok=i<S.u, done=S.c.includes(lv.id);
+    const d=document.createElement("div");
+    d.className="card"+(ok?"":" lock")+(done?" done":"");
+    d.innerHTML=`<div><div class="t">${lv.n}</div><div class="d">${lv.d}</div></div><div class="b">${done?"✅ 已過":ok?"▶ 開打":"🔒 未解鎖"}</div>`;
+    if(ok)d.onclick=()=>start(i);
+    g.appendChild(d);
+  });
+}
+function scr(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on")}
+function toMap(){scr("map");drawMap()}
+function start(i){li=i;qi=0;S.combo=0;document.getElementById("lname").textContent=L[i].n;scr("game");showQ()}
+
+function showQ(){
+  const lv=L[li],q=lv.qs[qi];ansd=false;sel=null;
+  document.getElementById("prog").textContent=`題目 ${qi+1} / ${lv.qs.length}`;
+  document.getElementById("combo").textContent=S.combo>1?`🔥 連擊 x${S.combo}`:"";
+  const ex=document.getElementById("exp");ex.style.display="none";
+  document.getElementById("nxt").style.display="none";
+  const sub=document.getElementById("sub");sub.style.display="inline-block";sub.disabled=true;
+  document.getElementById("qbox").innerHTML=q.q.replace("___",`<span class="blank" id="blk">？</span>`);
+  const ob=document.getElementById("opts");ob.innerHTML="";
+  q.o.forEach(o=>{
+    const b=document.createElement("div");b.className="opt";b.textContent=o;
+    b.onclick=()=>{
+      if(ansd)return;sel=o;
+      ob.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel");document.getElementById("blk").textContent=o;sub.disabled=false;
+    };
+    ob.appendChild(b);
+  });
+}
+function submit(){
+  if(ansd||!sel)return;
+  const q=L[li].qs[qi],ex=document.getElementById("exp");
+  if(sel===q.a){
+    ansd=true;S.combo++;const gain=20+Math.min(S.combo,5)*5;S.xp+=gain;save();head();
+    beep(880,.08);tip(`✅ 啱！+${gain} XP ${S.combo>1?"連擊 x"+S.combo:""}`);
+    document.querySelectorAll(".opt").forEach(x=>{if(x.textContent===q.a)x.classList.add("sel")});
+    ex.style.display="block";ex.innerHTML=`<b>人話解釋：</b>${q.e}`;
+    document.getElementById("sub").style.display="none";document.getElementById("nxt").style.display="inline-block";
+  }else{
+    S.combo=0;save();document.getElementById("combo").textContent="";
+    const w=[...document.querySelectorAll(".opt")].find(x=>x.textContent===sel);
+    if(w){w.classList.add("bad");setTimeout(()=>w.classList.remove("bad"),350)}
+    beep(180,.12);tip("❌ 唔中，再試下，唔扣分！");
+  }
+}
+function next(){
+  qi++;if(qi>=L[li].qs.length)finishLevel();else showQ();
+}
+function finishLevel(){
+  const lv=L[li];
+  if(!S.c.includes(lv.id))S.c.push(lv.id);
+  if(S.u<li+2)S.u=li+2;
+  S.xp+=50;save();head();beep(1046,.12);setTimeout(()=>beep(1318,.16),120);
+  document.getElementById("mt").textContent=`🎉 ${lv.n} 過關！`;
+  document.getElementById("ms").textContent="全部題目完成 · 額外 +50 XP · 解鎖成就卡";
+  document.getElementById("mc").innerHTML=lv.rc;
+  document.getElementById("mteach").innerHTML=lv.rt;
+  const tb=document.getElementById("teachBtn");tb.disabled=false;tb.textContent="我講完啦！+100 XP";
+  document.getElementById("modal").classList.add("on");
+}
+function finishTeach(){
+  const b=document.getElementById("teachBtn");if(b.disabled)return;b.disabled=true;
+  S.xp+=100;save();head();beep(1568,.15);tip("🗣️ 教學成就達成！+100 XP");
+  setTimeout(()=>{
+    document.getElementById("modal").classList.remove("on");
+    scr("map");drawMap();
+    if(S.c.length===L.length)setTimeout(()=>alert("🏆 全部關卡通關！\n你已成為街坊植物導師。\n總 XP："+S.xp+"\n\n記住三大升級：加維管束 → 種子唔使等雨 → 果實包種子。"),350);
+  },450);
+}
+function closeModal(){document.getElementById("modal").classList.remove("on");toMap()}
+function reset(){
+  if(!confirm("確定重置全部進度？"))return;
+  S={xp:0,u:1,c:[],combo:0};save();head();drawMap();scr("map");
+}
+let tm;
+function tip(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),1400)}
+let ac;
+function beep(f,d){
+  try{
+    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.type="triangle";o.frequency.value=f;
+    g.gain.setValueAtTime(.08,ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
+    o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
+  }catch(e){}
+}
+head();drawMap();
+</script>
+</body>
+</html>
