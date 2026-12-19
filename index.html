@@ -2,252 +2,1191 @@
 <html lang="zh-HK">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>植物打機王</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06130d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="植物打機王">
+<meta name="description" content="30日植物母版學習遊戲：苔蘚→蕨類→裸子→被子，每日10分鐘，四問通關。">
+<title>植物打機王 v2 · 30日植物母版</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:12px;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#06130d;color:#eafff3}
-.wrap{max-width:720px;margin:0 auto}
-header{display:flex;justify-content:space-between;align-items:center;background:#0b2a1d;border:1px solid #1f6b49;border-radius:14px;padding:10px 14px}
-h1{font-size:17px;margin:0}
-.xp{color:#7dffb2;font-weight:800}
-.bar{height:9px;background:#082116;border:1px solid #175c3e;border-radius:99px;margin:8px 0 14px;overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#25d366,#a8ff78);transition:.3s}
-.grid{display:grid;gap:10px}
-.card{background:#0d3323;border:1px solid #1d6847;border-radius:14px;padding:13px;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
-.card.lock{opacity:.45;filter:grayscale(.7);cursor:not-allowed}
-.card.done{border-color:#7dffb2}
-.t{font-weight:800;font-size:15px;margin-bottom:3px}
-.d{font-size:12px;color:#9dd9ba}
-.b{font-size:11px;padding:4px 9px;border-radius:99px;background:#124a32;color:#8dffbe;border:1px solid #237753;white-space:nowrap}
-.screen{display:none}.screen.on{display:block}
-.box{background:#0b2a1d;border:1px solid #1f6b49;border-radius:16px;padding:15px;margin-top:10px}
-.meta{display:flex;justify-content:space-between;font-size:12px;color:#8fd3ae;margin-bottom:8px}
-.combo{color:#ffd166;font-weight:800}
-.q{font-size:17px;line-height:1.8;font-weight:700;margin:10px 0 14px}
-.blank{display:inline-block;min-width:74px;text-align:center;padding:1px 8px;border-bottom:3px solid #5cff9d;color:#a8ff78;background:#0a2418;border-radius:6px}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opt{background:#123c2a;border:1px solid #2a8058;color:#eafff3;padding:10px 13px;border-radius:10px;font-size:14px;cursor:pointer;user-select:none}
-.opt.sel{background:#2f8f5e;border-color:#a8ff78}
-.opt.bad{animation:sh .3s;border-color:#ff6b6b;color:#ffb3b3}
-@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.act{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
-button{font-family:inherit;font-size:14px;font-weight:800;border-radius:10px;padding:10px 15px;cursor:pointer;border:0}
-.main{background:linear-gradient(90deg,#22c55e,#a3e635);color:#052012}
-.main:disabled{opacity:.35}
-.ghost{background:#143d2b;color:#b7f5d1;border:1px solid #2b7a57}
-.exp{margin-top:12px;padding:10px;border-radius:10px;font-size:13px;line-height:1.6;background:#092117;border-left:4px solid #5cff9d;color:#c9ffe0;display:none}
-.toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-80px);background:#17603f;border:1px solid #7dffb2;padding:8px 14px;border-radius:99px;font-weight:800;font-size:13px;transition:.25s;z-index:50;pointer-events:none}
-.toast.on{transform:translate(-50%,0)}
-.modal{position:fixed;inset:0;background:rgba(2,12,7,.85);display:none;align-items:center;justify-content:center;padding:14px;z-index:60}
-.modal.on{display:flex}
-.mbox{background:#0d3323;border:1px solid #5cff9d;border-radius:18px;max-width:520px;width:100%;padding:18px;max-height:88vh;overflow:auto}
-.mbox h2{margin:0 0 6px;color:#a8ff78;font-size:19px}
-.rc{background:#092117;border:1px dashed #5cff9d;border-radius:12px;padding:10px;margin:10px 0;font-size:13px;line-height:1.6}
-.ts{background:#123c2a;border-radius:12px;padding:10px;font-size:13px;line-height:1.65;margin-bottom:12px}
-.sm{font-size:12px;color:#8fd3ae}
-.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --bg:#06130d; --card:#0b2a1d; --card2:#0d3323; --line:#1f6b49; --line2:#2a8058;
+    --ink:#eafff3; --dim:#9dd9ba; --dim2:#8fd3ae;
+    --ok:#7dffb2; --ok2:#a8ff78; --gold:#ffd166; --bad:#ff6b6b;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,"PingFang HK","PingFang TC","Microsoft JhengHei",sans-serif;
+    background:radial-gradient(circle at 50% -10%,#0f3d2a,#06130d 65%);
+    background-attachment:fixed;
+    color:var(--ink);min-height:100vh;
+    padding:12px 12px calc(24px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:780px;margin:0 auto}
+
+  /* ---------- header ---------- */
+  header{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    background:linear-gradient(145deg,#0d3323,#08211a);
+    border:1px solid var(--line);border-radius:16px;padding:10px 13px;
+    box-shadow:0 0 18px rgba(45,255,150,.10);
+    position:sticky;top:0;z-index:30;backdrop-filter:blur(8px);
+  }
+  .brand{display:flex;align-items:center;gap:9px;min-width:0}
+  .logo{font-size:20px;line-height:1}
+  h1{font-size:16px;margin:0;letter-spacing:.5px;white-space:nowrap}
+  .rank{font-size:11px;color:var(--gold);margin-top:2px;letter-spacing:.5px}
+  .xpbox{text-align:right;min-width:96px;flex:0 0 auto}
+  .xp{font-weight:800;color:var(--ok);font-size:13px;margin-bottom:5px}
+  .bar{height:7px;background:#082116;border-radius:99px;border:1px solid #175c3e;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#25d366,#a8ff78);transition:width .4s ease}
+
+  /* ---------- screens ---------- */
+  .screen{display:none}
+  .screen.active{display:block;animation:fade .24s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+  /* ---------- stats ---------- */
+  .statbar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 10px}
+  .stat{background:var(--card);border:1px solid #17553a;border-radius:12px;padding:9px 6px;text-align:center}
+  .stat b{display:block;font-size:17px;color:var(--ok2);line-height:1.2}
+  .stat span{font-size:10px;color:var(--dim);letter-spacing:.3px}
+  .toolrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+
+  button{font-family:inherit;border:0;cursor:pointer;transition:.15s;font-weight:800}
+  .btn-main{background:linear-gradient(90deg,#22c55e,#a3e635);color:#052012;font-size:15px;border-radius:12px;padding:12px 18px}
+  .btn-main:disabled{opacity:.35;cursor:not-allowed}
+  .btn-main:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+  .btn-ghost{background:#143d2b;color:#b7f5d1;border:1px solid #2b7a57;border-radius:12px;padding:10px 14px;font-size:13px}
+  .btn-ghost:hover{background:#1a553b}
+  .btn-ghost.sm{padding:8px 11px;font-size:12px;font-weight:700}
+  .btn-gold{background:linear-gradient(90deg,#f6c744,#ffe89a);color:#3a2600;border-radius:12px;padding:10px 16px;font-size:14px}
+
+  /* ---------- chapter ---------- */
+  .chapter{margin-bottom:20px}
+  .ch-head{display:flex;align-items:center;gap:9px;margin:0 2px 9px}
+  .ch-dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+  .ch-title{font-size:14px;font-weight:800;letter-spacing:.4px}
+  .ch-days{font-size:11px;color:var(--dim2);margin-left:auto;white-space:nowrap}
+  .ch-sub{font-size:11px;color:var(--dim2);margin:-4px 2px 9px 18px;line-height:1.4}
+
+  .lv{
+    background:linear-gradient(145deg,#0d3323,#092117);
+    border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    margin-bottom:8px;cursor:pointer;transition:.18s;position:relative;overflow:hidden;
+  }
+  .lv:hover{transform:translateY(-2px);border-color:#5cff9d}
+  .lv.locked{opacity:.42;filter:grayscale(.65);cursor:not-allowed}
+  .lv.locked:hover{transform:none;border-color:var(--line)}
+  .lv.done{border-color:var(--ok)}
+  .lv.done::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#25d366,#a8ff78)}
+  .lv-day{font-size:10px;color:var(--dim2);letter-spacing:.5px;margin-bottom:3px}
+  .lv-title{font-weight:800;font-size:15px;margin-bottom:3px}
+  .lv-desc{font-size:12px;color:var(--dim);line-height:1.45}
+  .badge{font-size:11px;padding:5px 9px;border-radius:99px;background:#124a32;color:#8dffbe;border:1px solid #237753;white-space:nowrap;flex:0 0 auto;font-weight:700}
+  .badge.lock{background:#152219;color:#6f8f7d;border-color:#254536}
+  .badge.go{background:#1c5c3c;color:#a8ff78;border-color:#3f9d6d}
+
+  /* ---------- game ---------- */
+  .top-row{display:flex;justify-content:space-between;align-items:center;margin:0 0 10px;gap:10px}
+  .game-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .q-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--dim2);margin-bottom:10px}
+  .combo{color:var(--gold);font-weight:800}
+  .question{font-size:17px;line-height:1.85;margin:12px 0 16px;font-weight:700}
+  .blank{display:inline-block;min-width:80px;text-align:center;padding:1px 10px;margin:0 3px;border-bottom:3px solid #5cff9d;color:var(--ok2);background:#0a2418;border-radius:6px}
+  .options{display:flex;flex-wrap:wrap;gap:9px}
+  .opt{background:#123c2a;border:1px solid var(--line2);color:var(--ink);padding:10px 13px;border-radius:11px;font-size:14px;cursor:pointer;user-select:none;line-height:1.4}
+  .opt:hover{background:#1a553b}
+  .opt.selected{background:#2f8f5e;border-color:var(--ok2);box-shadow:0 0 10px rgba(120,255,170,.3)}
+  .opt.wrong{animation:shake .3s;border-color:var(--bad);color:#ffb3b3}
+  .opt.badsel{border-color:var(--bad);color:#ffb3b3;background:#2a1414}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .actions{margin-top:16px;display:flex;gap:9px;flex-wrap:wrap}
+  .explain{margin-top:13px;padding:11px 12px;border-radius:11px;font-size:13px;line-height:1.65;background:#092117;border-left:4px solid #5cff9d;color:#c9ffe0}
+  .explain b{color:var(--ok2)}
+
+  .figwrap{text-align:center;margin:6px 0 4px}
+  .figwrap svg{width:132px;height:132px;background:#092117;border:1px solid #17553a;border-radius:14px;padding:8px}
+
+  /* gate */
+  .gate-item{background:#092117;border:1px solid #17553a;border-radius:12px;padding:11px;margin-bottom:9px}
+  .gate-label{font-size:13px;font-weight:800;margin-bottom:8px;color:#c9ffe0}
+  .gate-opts{display:flex;flex-wrap:wrap;gap:7px}
+  .gopt{background:#123c2a;border:1px solid var(--line2);color:#dfffe9;padding:8px 11px;border-radius:10px;font-size:12.5px;cursor:pointer}
+  .gopt.sel{background:#2f8f5e;border-color:var(--ok2)}
+  .gopt.err{border-color:var(--bad);color:#ffb3b3}
+  .gopt.right{border-color:var(--ok2);background:#1c5c3c}
+
+  /* teach */
+  .teach-script{background:#123c2a;border-radius:12px;padding:12px;font-size:13.5px;line-height:1.75;margin:10px 0}
+  .teach-script b{color:var(--gold)}
+
+  /* radar */
+  .radar-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;font-size:12.5px}
+  .radar-name{width:62px;flex:0 0 auto;color:var(--dim)}
+  .radar-track{flex:1;height:9px;background:#082116;border:1px solid #175c3e;border-radius:99px;overflow:hidden}
+  .radar-fill{height:100%;background:linear-gradient(90deg,#25d366,#a8ff78);border-radius:99px;transition:width .5s}
+  .radar-val{width:38px;text-align:right;color:var(--ok2);font-weight:800}
+
+  /* modal */
+  .modal{position:fixed;inset:0;background:rgba(2,12,7,.86);display:none;align-items:center;justify-content:center;padding:14px;z-index:60}
+  .modal.show{display:flex}
+  .modal-box{background:#0d3323;border:1px solid #5cff9d;border-radius:18px;max-width:560px;width:100%;padding:20px;box-shadow:0 0 40px rgba(70,255,150,.18);max-height:88vh;overflow-y:auto}
+  .modal-box h2{margin:0 0 6px;color:var(--ok2);font-size:19px}
+  .reward-card{background:#092117;border:1px dashed #5cff9d;border-radius:12px;padding:12px;margin:11px 0;font-size:13.5px;line-height:1.7}
+  .reward-card b{color:var(--gold)}
+
+  textarea{width:100%;min-height:110px;background:#061a11;color:#b7f5d1;border:1px solid #2b7a57;border-radius:10px;padding:10px;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5;resize:vertical}
+
+  .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%) translateY(-10px);opacity:0;visibility:hidden;background:#17603f;border:1px solid var(--ok);color:var(--ink);padding:10px 16px;border-radius:99px;font-weight:800;font-size:13px;z-index:80;transition:.28s;pointer-events:none;max-width:88vw;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .toast.show{transform:translateX(-50%) translateY(0);opacity:1;visibility:visible}
+  .small{font-size:11.5px;color:var(--dim2);line-height:1.6}
+  .hr{height:1px;background:#17553a;margin:14px 0}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><h1>🌿 植物打機王</h1><div class="xp">XP: <span id="xp">0</span></div></header>
-<div class="bar"><i id="bar"></i></div>
 
-<section id="map" class="screen on">
-  <div class="row">
-    <div class="sm">每日10分鐘 · 填詞過關 · 自動存檔</div>
-    <button class="ghost" style="padding:6px 10px;font-size:12px" onclick="reset()">重置</button>
-  </div>
-  <div class="grid" id="grid"></div>
-</section>
-
-<section id="game" class="screen">
-  <div class="row">
-    <button class="ghost" style="padding:7px 11px;font-size:12px" onclick="toMap()">← 返回地圖</button>
-    <div class="sm" id="lname"></div>
-  </div>
-  <div class="box">
-    <div class="meta"><span id="prog"></span><span class="combo" id="combo"></span></div>
-    <div class="q" id="qbox"></div>
-    <div class="opts" id="opts"></div>
-    <div class="act">
-      <button class="main" id="sub" onclick="submit()" disabled>過關！</button>
-      <button class="ghost" id="nxt" onclick="next()" style="display:none">繼續 ➜</button>
+  <header>
+    <div class="brand">
+      <div class="logo">🌿</div>
+      <div>
+        <h1>植物打機王</h1>
+        <div class="rank" id="rankText">苔蘚學徒</div>
+      </div>
     </div>
-    <div class="exp" id="exp"></div>
-  </div>
-</section>
+    <div class="xpbox">
+      <div class="xp">XP <span id="xpText">0</span></div>
+      <div class="bar"><i id="xpBar"></i></div>
+    </div>
+  </header>
+
+  <!-- ================= 地图 ================= -->
+  <section id="mapScreen" class="screen active">
+    <div class="statbar">
+      <div class="stat"><b id="doneCount">0</b><span>已通關</span></div>
+      <div class="stat"><b id="streakCount">0</b><span>連續日</span></div>
+      <div class="stat"><b id="wrongCount">0</b><span>錯題</span></div>
+      <div class="stat"><b id="teachCount">0</b><span>講咗</span></div>
+    </div>
+    <div class="toolrow">
+      <button class="btn-ghost sm" onclick="openWrongBook()">📕 錯題本</button>
+      <button class="btn-ghost sm" onclick="openRadar()">📊 能力雷達</button>
+      <button class="btn-ghost sm" onclick="openSave()">💾 存檔備份</button>
+    </div>
+    <div id="chapterList"></div>
+  </section>
+
+  <!-- ================= 游戏 ================= -->
+  <section id="gameScreen" class="screen">
+    <div class="top-row">
+      <button class="btn-ghost sm" onclick="backToMap()">← 返回地圖</button>
+      <div class="small" id="levelLabel"></div>
+    </div>
+    <div class="game-card">
+      <div class="q-meta">
+        <span id="qProgress"></span>
+        <span class="combo" id="comboText"></span>
+      </div>
+      <div id="figBox" class="figwrap" style="display:none"></div>
+      <div class="question" id="questionBox"></div>
+      <div class="options" id="optionsBox"></div>
+      <div class="actions" id="answerActions">
+        <button class="btn-main" id="submitBtn" onclick="submitAnswer()" disabled>過關！</button>
+        <button class="btn-ghost" id="nextBtn" onclick="nextQuestion()" style="display:none">繼續 ➜</button>
+      </div>
+      <div class="explain" id="explainBox" style="display:none"></div>
+      <div id="teachBox" style="display:none"></div>
+    </div>
+  </section>
+
+  <!-- ================= 四问闸门 ================= -->
+  <section id="gateScreen" class="screen">
+    <div class="top-row">
+      <button class="btn-ghost sm" onclick="backToMap()">← 返回地圖</button>
+      <div class="small">入關四問 · 答啱先開閘</div>
+    </div>
+    <div class="game-card">
+      <div class="question" style="font-size:16px;margin-top:0" id="gateTitle"></div>
+      <div class="small" style="margin-bottom:12px">先問四條，再學入面嘅內容。呢四問就係你嘅「一核四問」母版。</div>
+      <div id="gateBody"></div>
+      <div class="actions">
+        <button class="btn-main" id="gateBtn" onclick="submitGate()">開閘入關</button>
+      </div>
+      <div class="explain" id="gateExplain" style="display:none"></div>
+    </div>
+  </section>
+
 </div>
 
 <div class="toast" id="toast"></div>
-<div class="modal" id="modal"><div class="mbox">
-  <h2 id="mt"></h2><div class="sm" id="ms"></div>
-  <div class="rc" id="mc"></div><div class="ts" id="mteach"></div>
-  <div class="act">
-    <button class="main" id="teachBtn" onclick="finishTeach()">我講完啦！+100 XP</button>
-    <button class="ghost" onclick="closeModal()">返地圖</button>
+
+<!-- 过关弹窗 -->
+<div class="modal" id="rewardModal">
+  <div class="modal-box">
+    <h2 id="rewardTitle">🎉 過關！</h2>
+    <div class="small" id="rewardSub"></div>
+    <div class="reward-card" id="rewardCard"></div>
+    <div class="teach-script" id="rewardTeach"></div>
+    <div class="actions">
+      <button class="btn-main" id="teachDoneBtn" onclick="finishTeach()">我講完啦！+100 XP</button>
+      <button class="btn-ghost" onclick="closeRewardToMap()">返地圖</button>
+    </div>
   </div>
-</div></div>
+</div>
+
+<!-- 通用弹窗 -->
+<div class="modal" id="infoModal">
+  <div class="modal-box">
+    <h2 id="infoTitle"></h2>
+    <div id="infoBody"></div>
+    <div class="actions"><button class="btn-ghost" onclick="closeInfo()">收工</button></div>
+  </div>
+</div>
 
 <script>
-const L=[
-{id:1,n:"第1關 · 苔蘚新手村",d:"建立植物母版：無水管嘅小海綿",
- rc:"<b>苔蘚神卡：</b>無真根（得假根）、無維管束、靠整株表面吸水、孢子繁殖、受精要水、變水植物。",
- rt:"<b>1分鐘吹水講稿：</b>「苔蘚就好似一塊會呼吸嘅海綿，冇水管所以長唔高，落雨先可以完成繁殖。乾咗會假死，遇水就復活。」",
- qs:[
- {q:"苔蘚冇真正嘅根，只有___幫佢固定。",o:["假根","真根","菌根","氣根"],a:"假根",e:"假根似吸盤加膠水，主要固定，唔係深根吸水。"},
- {q:"苔蘚冇___，所以唔可以好似大樹咁長高運水。",o:["維管束","葉綠素","孢子","花粉"],a:"維管束",e:"維管束即植物輸水管；苔蘚冇，所以矮細。"},
- {q:"苔蘚主要靠___直接吸水。",o:["整株表面","深根","花蜜","樹皮"],a:"整株表面",e:"成株表面吸水，環境濕度好重要。"},
- {q:"苔蘚繁殖主要靠___。",o:["孢子","種子","塊莖","果實"],a:"孢子",e:"孢子似微型降落傘，隨風散播。"},
- {q:"苔蘚受精必須要有___。",o:["水","風","昆蟲","陽光直射"],a:"水",e:"精子要游水受精，落雨潮濕先易繁殖。"},
- {q:"苔蘚乾咗假死、遇水復活，稱為___植物。",o:["變水","常綠","落葉","水生"],a:"變水",e:"變水植物隨環境水分改變含水量。"}]},
-{id:2,n:"第2關 · 苔蘚實用Boss",d:"空氣指示、盆景保濕、泥炭蘚",
- rc:"<b>實用神卡：</b>苔蘚=空氣污染指示物；盆景鋪面=保濕兼睇濕度；泥炭蘚=天然保水棉。",
- rt:"<b>1分鐘吹水講稿：</b>「牆邊苔蘚茂盛通常代表濕度高、空氣二氧化硫較低；盆景鋪一層可保濕兼睇濕度；泥炭蘚吸水勁可做保水材料。」",
- qs:[
- {q:"想知空氣有冇污染，可以睇___生長狀況。",o:["苔蘚","仙人掌","松樹","荷花"],a:"苔蘚",e:"苔蘚對二氧化硫敏感，係天然空氣指示物。"},
- {q:"盆景鋪苔蘚主要作用係保濕、美觀同___。",o:["指示濕度","增加花香","防蟲咬根","加快開花"],a:"指示濕度",e:"苔蘚乾濕明顯，幫你判斷幾時淋水。"},
- {q:"泥炭蘚大量吸水，可做___材料。",o:["保水","耐火","發電","殺蟲"],a:"保水",e:"泥炭蘚細胞儲水勁，係天然保水基質。"},
- {q:"苔蘚繁殖最理想係___環境。",o:["潮濕雨後","乾燥大風","高溫暴曬","密封無光"],a:"潮濕雨後",e:"受精要水，潮濕成功率最高。"}]},
-{id:3,n:"第3關 · 蕨類升級包",d:"加咗維管束，但生仔仍然要水",
- rc:"<b>蕨類神卡：</b>有維管束+真根莖葉，可長高運水；但繁殖仍靠孢子、受精仍要水，所以鍾意陰濕。",
- rt:"<b>1分鐘吹水講稿：</b>「蕨類似苔蘚升級版：有咗輸水管可長高，葉背一粒粒係孢子囊群；但生仔仍要水，所以室內種要保濕。」",
- qs:[
- {q:"蕨類比苔蘚多咗___，可運水同長高。",o:["維管束","假根","花蜜","果實"],a:"維管束",e:"維管束係輸水輸養分管。"},
- {q:"蕨類有真根莖葉，但繁殖仍靠___。",o:["孢子","種子","花粉","果實"],a:"孢子",e:"蕨類唔開花結果，靠孢子繁殖。"},
- {q:"蕨類葉背一粒粒嘅結構叫___。",o:["孢子囊群","花苞","果實","氣孔"],a:"孢子囊群",e:"孢子囊群裝滿孢子，成熟散出。"},
- {q:"蕨類受精仍然需要___。",o:["水","風","昆蟲","低溫"],a:"水",e:"同苔蘚一樣，精子要游水受精。"},
- {q:"室內種蕨類最怕___。",o:["乾燥","潮濕","散射光","通風"],a:"乾燥",e:"蕨類鍾意陰濕，冷氣房太乾易焦邊。"}]},
-{id:4,n:"第4關 · 松柏裸子區",d:"種子裸露，唔使等雨相親",
- rc:"<b>裸子神卡：</b>種子裸露（球果）、靠花粉唔靠水受精、松柏針葉抗旱，常見木材/松香/松子/銀杏。",
- rt:"<b>1分鐘吹水講稿：</b>「松樹柏樹用球果裝種子，種子裸露無果皮；靠花粉傳粉唔使等落雨，所以可上高山抗旱。」",
- qs:[
- {q:"裸子植物嘅種子___，無果皮包住。",o:["裸露","包喺果實","藏喺花蜜","生喺葉背"],a:"裸露",e:"裸子即種子裸露，通常生喺球果鱗片。"},
- {q:"裸子植物靠___傳粉，唔再靠水受精。",o:["花粉","孢子","水流","根壓"],a:"花粉",e:"花粉隨風飄，擺脫對水依賴。"},
- {q:"松柏多數有___，幫助抗旱過冬。",o:["針葉","大花瓣","肥厚果實","氣生根"],a:"針葉",e:"針葉表面積細、有蠟質，減少失水。"},
- {q:"以下邊樣係裸子植物實用產物？",o:["松香","蘋果","辣椒","薄荷"],a:"松香",e:"松香來自松樹樹脂。"}]},
-{id:5,n:"第5關 · 花果被子場",d:"種子包喺果實，我哋食嘅多數係佢",
- rc:"<b>被子神卡：</b>種子包喺果實入面，有花有果，傳粉同傳播效率最高；果菜香料多數係被子植物。",
- rt:"<b>1分鐘吹水講稿：</b>「蘋果、辣椒、薄荷都係被子植物：有花吸引傳粉，有果實保護同散播種子，所以種類最多、最實用。」",
- qs:[
- {q:"被子植物嘅種子包喺___入面。",o:["果實","球果","孢子囊","假根"],a:"果實",e:"果皮包住種子，係被子植物最大特徵。"},
- {q:"花主要幫植物吸引___傳粉。",o:["傳粉者","分解者","寄生者","捕食者"],a:"傳粉者",e:"顏色、氣味、花蜜吸引昆蟲雀鳥。"},
- {q:"果實主要幫植物___種子。",o:["傳播","吸水","光合作用","呼吸"],a:"傳播",e:"果實吸引動物食或隨風水散播。"},
- {q:"辣椒、薄荷、薑多數屬於___植物。",o:["被子","裸子","蕨類","苔蘚"],a:"被子",e:"有花有果嘅實用植物多數係被子。"},
- {q:"淋花「見乾見濕」，最怕___。",o:["積水爛根","有散射光","通風良好","泥土微濕"],a:"積水爛根",e:"長期積水令根缺氧腐爛。"}]},
-{id:6,n:"第6關 · 終極導師擂台",d:"三大升級 + 講畀外行聽",
- rc:"<b>終極導師卡：</b>苔蘚→蕨類=加維管束；蕨類→種子=唔靠水受精；裸子→被子=加果皮保護。",
- rt:"<b>終極吹水講稿：</b>「植物進化三大步：加水管、種子唔使等雨、果實包住種子。記住三步就識分大類，仲可以講畀人聽。」",
- qs:[
- {q:"苔蘚→蕨類最大升級係有無___。",o:["維管束","葉綠素","孢子","細胞壁"],a:"維管束",e:"維管束令植物運水長高，係登陸大升級。"},
- {q:"蕨類→種子植物最大升級係受精唔再靠___。",o:["水","風","陽光","泥土"],a:"水",e:"花粉傳粉令種子植物擺脫水受精。"},
- {q:"裸子→被子最大升級係種子有無___包住。",o:["果皮","假根","孢子囊","氣孔"],a:"果皮",e:"果皮保護種子兼助傳播。"},
- {q:"外行問「點解苔蘚長唔高？」，一句答：___。",o:["冇維管束","冇葉綠素","唔識開花","只食蟲"],a:"冇維管束",e:"冇輸水管運水，加表面吸水，所以矮細。"}]}
+/* ============================================================
+   植物打機王 v2.0
+   30 日 · 6 大關卡 · 四問閘門 · 錯題本 · 回爐 · 能力雷達
+   ============================================================ */
+
+const CHAPTERS = [
+  {id:1, name:"苔蘚母版", sub:"冇水管嘅小海綿：植物界嘅極簡模型", days:"Day 1–7"},
+  {id:2, name:"苔蘚實戰 · 你嘅生意", sub:"星星藓・鼠尾藓・水苔・微景觀實操", days:"Day 8–14"},
+  {id:3, name:"蕨類升級包", sub:"加咗維管束，但生仔仍然要水", days:"Day 15–21"},
+  {id:4, name:"松柏裸子區", sub:"種子裸露，唔使等雨相親", days:"Day 22–26"},
+  {id:5, name:"花果被子場", sub:"種子包喺果實，我哋食嘅多數係佢", days:"Day 27–30"}
 ];
 
-let S={xp:0,u:1,c:[],combo:0};
-try{const x=localStorage.getItem("plantGameSave");if(x)S=JSON.parse(x)}catch(e){}
-let li=0,qi=0,sel=null,ansd=false;
+const ICON = {
+  moss:'<svg viewBox="0 0 100 100"><rect x="8" y="72" width="84" height="6" rx="3" fill="#3d6b4f"/><g fill="#4fd18a"><circle cx="28" cy="62" r="9"/><circle cx="42" cy="56" r="11"/><circle cx="58" cy="58" r="10"/><circle cx="72" cy="63" r="8"/><circle cx="36" cy="68" r="8"/><circle cx="52" cy="68" r="9"/><circle cx="65" cy="69" r="7"/></g><g stroke="#8effc0" stroke-width="1.6" stroke-linecap="round"><path d="M42 46 L42 36"/><path d="M58 48 L58 38"/><path d="M30 52 L30 44"/></g><circle cx="42" cy="34" r="2.6" fill="#ffd166"/><circle cx="58" cy="36" r="2.6" fill="#ffd166"/><circle cx="30" cy="42" r="2.2" fill="#ffd166"/></svg>',
+  fern:'<svg viewBox="0 0 100 100"><path d="M50 88 L50 26" stroke="#4fd18a" stroke-width="3" stroke-linecap="round"/><g stroke="#7dffb2" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M50 74 L30 66"/><path d="M50 74 L70 66"/><path d="M50 62 L28 52"/><path d="M50 62 L72 52"/><path d="M50 50 L31 40"/><path d="M50 50 L69 40"/><path d="M50 38 L35 30"/><path d="M50 38 L65 30"/><path d="M50 28 L43 22"/><path d="M50 28 L57 22"/></g><g fill="#ffd166"><circle cx="29" cy="66" r="2"/><circle cx="71" cy="66" r="2"/><circle cx="28" cy="52" r="2"/><circle cx="72" cy="52" r="2"/></g></svg>',
+  cone:'<svg viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="20" ry="30" fill="#8a5a34"/><g stroke="#5c3a1f" stroke-width="1.6" fill="none"><path d="M33 38 Q50 46 67 38"/><path d="M30 50 Q50 58 70 50"/><path d="M32 62 Q50 70 68 62"/><path d="M36 74 Q50 80 64 74"/></g><path d="M50 20 L50 30" stroke="#4fd18a" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="30" r="4" fill="#7dffb2"/></svg>',
+  flower:'<svg viewBox="0 0 100 100"><g fill="#ff9ec7"><ellipse cx="50" cy="30" rx="11" ry="14"/><ellipse cx="50" cy="30" rx="14" ry="11"/><ellipse cx="50" cy="30" rx="11" ry="14" transform="rotate(72 50 30)"/><ellipse cx="50" cy="30" rx="14" ry="11" transform="rotate(72 50 30)"/></g><circle cx="50" cy="30" r="7" fill="#ffd166"/><path d="M50 44 L50 82" stroke="#4fd18a" stroke-width="3"/><path d="M50 66 Q64 60 68 50" stroke="#4fd18a" stroke-width="3" fill="none"/></svg>'
+};
 
-function save(){try{localStorage.setItem("plantGameSave",JSON.stringify(S))}catch(e){}}
-function head(){
-  document.getElementById("xp").textContent=S.xp;
-  document.getElementById("bar").style.width=Math.min(100,S.xp/2400*100)+"%";
+/* ================= 关卡数据 ================= */
+const LEVELS = [
+
+/* ---------------- 第 1 章 苔蘚母版 ---------------- */
+{
+  id:"1-1", ch:1, day:1, name:"苔蘚身體結構", desc:"無真根·無維管束·成株表面吸水",
+  gate:{
+    title:"入關四問：苔蘚",
+    items:[
+      {label:"① 靠咩飲水？", opts:["成株表面直接吸","靠深根抽水","靠葉脈運水"], a:0},
+      {label:"② 靠咩繁殖？", opts:["孢子，受精要水","種子","花粉"], a:0},
+      {label:"③ 生邊度？", opts:["陰濕牆腳、樹皮、泥面","乾燥沙漠","深水底"], a:0},
+      {label:"④ 對人有咩用？", opts:["保濕、指示濕度、造景","做木材","做主食"], a:0}
+    ]
+  },
+  rewardCard:"<b>苔蘚神卡：</b>無真根（得假根）、無維管束、成株表面吸水、孢子繁殖、受精要水、變水植物。",
+  rewardTeach:"<b>1分鐘講稿：</b>「苔蘚就好似一塊會呼吸嘅海綿，冇水管所以長唔高，落雨先可以完成繁殖。乾咗會假死，遇水就復活。」",
+  qs:[
+    {q:"苔蘚冇真正嘅根，只有___幫佢固定。",o:["假根","真根","菌根","氣根"],a:0,w:"假根似吸盤加膠水，主要負責固定，唔係大樹式深根抽水。",t:"w"},
+    {q:"苔蘚冇___，所以長唔高、運唔到水。",o:["維管束","葉綠素","孢子","花粉"],a:0,w:"維管束即植物嘅「輸水管」。苔蘚冇呢套水管，所以保持矮細。",t:"w"},
+    {q:"苔蘚吸水主要靠___。",o:["成株表面","深根","花蜜","樹皮"],a:0,w:"成株表面都可以吸水，所以環境濕度對佢好重要。",t:"w"},
+    {q:"因為冇輸水管，苔蘚身形一定___。",o:["矮細貼地","高大喬木","藤本攀高","水生漂浮"],a:0,w:"冇水管運水，物理上撐唔起高大身形，所以貼地生長。",t:"h"},
+    {q:"苔蘚最適合生喺___。",o:["陰濕牆腳樹皮","沙漠日照","鹽田","深水塘"],a:0,w:"陰濕、有散射光、唔積水嘅表面最適合。",t:"h"}
+  ]
+},
+{
+  id:"1-2", ch:1, day:2, name:"繁殖秘密", desc:"配子體當家·孢子體寄生·受精要水",
+  rewardCard:"<b>繁殖神卡：</b>你見到嘅綠色一大片係配子體（n）；孢子體寄生喺佢身上；精子要游水過去受精——「落雨先可以相親」。",
+  rewardTeach:"<b>1分鐘講稿：</b>「苔蘚生仔要水：精子要游過去先受精。所以苔蘚多數喺雨後繁殖。你見到一條條舉起嘅小柄就係孢子體，佢要靠綠色嗰片養。」",
+  qs:[
+    {q:"苔蘚繁殖單位係___。",o:["孢子","種子","塊莖","果實"],a:0,w:"孢子係微小繁殖體，似微型降落傘，隨風散播。",t:"b"},
+    {q:"苔蘚受精過程必須有___。",o:["水","風","昆蟲","陽光直射"],a:0,w:"精子要游水過去受精，所以落雨或潮濕先容易繁殖。",t:"b"},
+    {q:"我哋見到綠色一大片苔蘚，主要係___。",o:["配子體","孢子體","花","果實"],a:0,w:"綠色日常見到嘅係配子體；孢子體係舉起嘅小柄加孢蒴。",t:"b"},
+    {q:"苔蘚嘅孢子體靠___生存。",o:["寄生喺配子體上","自己光合自養","根部吸收","昆蟲餵養"],a:0,w:"孢子體唔完全自養，要靠配子體供養，所以叫半寄生。",t:"b"},
+    {q:"想苔蘚自然繁殖，最好揀___時機。",o:["連續潮濕雨後","乾燥大風","正午暴曬","密封無光"],a:0,w:"有水先受精，潮濕雨後成功率最高。",t:"b"}
+  ]
+},
+{
+  id:"1-3", ch:1, day:3, name:"變水生存", desc:"乾縮假死·遇水復活·天然濕度計",
+  rewardCard:"<b>變水神卡：</b>變水植物可以隨環境水分改變含水量；乾時假死、濕時復活，因此係天然濕度指示物。",
+  rewardTeach:"<b>1分鐘講稿：</b>「苔蘚乾到脆都唔一定死，佢係假死。淋返水，幾個鐘就復綠。所以佢可以當濕度計用。」",
+  qs:[
+    {q:"苔蘚乾咗會收縮假死，遇水復活，稱為___植物。",o:["變水","常綠","落葉","水生"],a:0,w:"變水（poikilohydric）：含水量跟環境走，冇能力鎖水。",t:"w"},
+    {q:"「假死」期間，苔蘚代謝___。",o:["近乎停止","加快一倍","轉為動物","完全死亡"],a:0,w:"代謝降到極低，等水返嚟先重啟。",t:"w"},
+    {q:"因為變水特性，苔蘚最適合當___。",o:["濕度指示物","溫度計","肥料","殺蟲劑"],a:0,w:"乾濕反應明顯，一睇就知環境濕度。",t:"u"},
+    {q:"乾透嘅苔蘚淋水之後___。",o:["短時間內復綠","永遠唔會綠","立即開花","變成蕨類"],a:0,w:"多數幾分鐘至一兩個鐘回復，視品種同乾燥時間。",t:"w"}
+  ]
+},
+{
+  id:"1-4", ch:1, day:4, name:"空氣指示", desc:"對二氧化硫敏感·城市為何少苔蘚",
+  rewardCard:"<b>指示神卡：</b>苔蘚對二氧化硫等污染敏感，係天然空氣指示物；苔蘚茂盛＝空氣較潔淨、濕度高、有蔭。",
+  rewardTeach:"<b>1分鐘講稿：</b>「見到牆腳苔蘚茂盛，通常代表嗰度空氣較乾淨、濕度高、又唔曬。反過來，市中心少苔蘚，唔一定係冇孢子，係污染加乾燥。」",
+  qs:[
+    {q:"苔蘚對___特別敏感，可以做空氣指示物。",o:["二氧化硫","氮氣","氧氣","氦氣"],a:0,w:"苔蘚冇蠟質角質層保護，污染物直接入體，所以特別敏感。",t:"u"},
+    {q:"一個地方苔蘚茂盛，通常代表___。",o:["空氣較潔淨、濕度高","污染極嚴重","極度乾燥","海拔極高"],a:0,w:"要同時符合潔淨、濕、蔭三個條件。",t:"u"},
+    {q:"城市中心少見苔蘚，主因係___。",o:["空氣污染＋乾燥少蔭","太潮濕","太凍","冇泥土"],a:0,w:"水泥地排水快、日照強、污染物多，三重夾擊。",t:"h"},
+    {q:"用苔蘚判斷環境，最直接睇___。",o:["生長密度同顏色","有冇開花","果實大小","根深度"],a:0,w:"苔蘚唔開花結果，睇覆蓋度同色澤最實際。",t:"u"}
+  ]
+},
+{
+  id:"1-5", ch:1, day:5, name:"苔蘚三兄弟", desc:"真藓·地錢·角苔三分法",
+  rewardCard:"<b>三分法神卡：</b>真藓＝直立叢生葉細密；地錢＝葉狀扁平貼地、叉狀分枝；角苔＝一條條角狀孢子體。三者共同：無維管束、孢子繁殖、受精要水。",
+  rewardTeach:"<b>1分鐘講稿：</b>「苔蘚三兄弟：最常見嗰層綠絨係真藓；貼地扁扁似一片葉、分叉嘅係地錢；舉起一條條似牛角嘅係角苔。」",
+  qs:[
+    {q:"葉狀扁平貼地、有叉狀分枝，多數係___。",o:["地錢","真藓","角苔","蕨類"],a:0,w:"地錢（苔類）呈葉狀體，貼地二叉分枝。",t:"h"},
+    {q:"直立叢生、葉細密包莖，最常見大片綠色係___。",o:["真藓","地錢","角苔","松樹"],a:0,w:"真藓係最典型「綠絨地毯」型。",t:"h"},
+    {q:"角苔最明顯特徵係___。",o:["一條條角狀孢子體","開花","有果實","有針葉"],a:0,w:"孢蒴細長似角，故名角苔。",t:"h"},
+    {q:"三兄弟嘅共同點係___。",o:["無維管束、孢子繁殖、受精要水","有花","有種子","有真根"],a:0,w:"呢三樣就係苔蘚植物門嘅共同底層特徵。",t:"b"}
+  ]
+},
+{
+  id:"R1", ch:1, day:6, name:"回爐 · 第1章抽查", desc:"舊題重測，答錯入錯題本",
+  dynamic:"review", reviewCh:1,
+  rewardCard:"<b>回爐完成：</b>記憶係靠「再一次」而不是「第一次」。",
+  rewardTeach:"<b>1分鐘講稿：</b>用自己嘅話，把苔蘚講一次：冇水管、靠表面吸水、落雨先相親、乾咗會假死。",
+  qs:[]
+},
+{
+  id:"P1", ch:1, day:7, name:"週擂台 · 講畀外行聽", desc:"費曼1分鐘：唔用專業詞都要講得明",
+  rewardCard:"<b>擂台卡：</b>你已經可以用生活比喻講清苔蘚。呢個就係「講得出＝真係識」。",
+  rewardTeach:"<b>錄音任務：</b>用手機錄1分鐘，題目《點解苔蘚係最細嘅森林》。錄完自己聽一次，數下有冇用超過3個專業詞。",
+  qs:[
+    {q:"苔蘚長唔高，最根本原因係___。",o:["冇維管束運水","唔夠陽光","冇葉綠素","唔識開花"],a:0,w:"呢條係最常被問嘅一條，答呢句就夠。",t:"w"},
+    {q:"向一個完全唔識植物嘅人解釋「孢子」，最好用___。",o:["好似微型降落傘，隨風散播","好細嘅種子","植物嘅蛋","一種根"],a:0,w:"比喻要生活化：孢子＝微型降落傘。",t:"u"},
+    {q:"苔蘚乾到脆，你點同人解釋？",o:["佢係假死，淋水會復活","佢死咗，要換新","佢休眠到春天","佢係枯葉"],a:0,w:"假死＋復活係最容易令人「嘩」一聲嘅點。",t:"u"},
+    {type:"teach", t:"u", title:"口頭任務：一分鐘講苔蘚", script:"「苔蘚就好似一塊會呼吸嘅海綿。佢冇水管運水，所以永遠長唔高，只可以貼住地面。落雨先可以繁殖，因為佢嘅精子要游水過去。乾嘅時候佢會假死，淋返水又會復活——所以你見到牆腳嗰層綠，其實係一個微型森林。」",prompt:"錄完／講完先打勾。"}
+  ]
+},
+
+/* ---------------- 第 2 章 苔蘚實戰 ---------------- */
+{
+  id:"2-1", ch:2, day:8, name:"星星藓：遇水復生", desc:"乾時捲曲·淋水張開·微景觀主力",
+  gate:{
+    title:"入關四問：星星藓",
+    items:[
+      {label:"① 點飲水？", opts:["成株表面吸水","根部抽水","葉脈運水"], a:0},
+      {label:"② 點繁殖？", opts:["孢子，要水","種子","分株開花"], a:0},
+      {label:"③ 生邊度？", opts:["通風、有散射光、間歇濕","長期密封","全日照暴曬"], a:0},
+      {label:"④ 有咩用？", opts:["微景觀主角、遇水復活示範","做木材","做藥丸"], a:0}
+    ]
+  },
+  rewardCard:"<b>星星藓神卡：</b>乾時葉片捲曲收埋似枯，淋水後葉片張開如星星、回復綠色。係「遇水復生」最好嘅教學素材。",
+  rewardTeach:"<b>1分鐘講稿：</b>「星星藓乾嘅時候捲到似一堆枯草，你一噴水，幾分鐘內啲葉就會張開，好似星星咁亮綠。呢個就係變水植物嘅威力。」",
+  qs:[
+    {q:"星星藓乾咗看似枯死，淋水後___。",o:["葉片張開復綠","變黑腐爛","立即開花","長出真根"],a:0,w:"葉片張開＋葉綠素重新運作，所以會明顯轉綠。",t:"w"},
+    {q:"呢種「乾—濕」切換能力叫___。",o:["變水","落葉","休眠過冬","氣孔關閉"],a:0,w:"變水（poikilohydry），含水量跟環境走。",t:"w"},
+    {q:"做微景觀用星星藓，最關鍵係___。",o:["保持通風＋間歇補水","長期密封","全日照暴曬","長期浸水"],a:0,w:"通風防霉，間歇補水防乾死，兩者要同時做。",t:"u"},
+    {q:"星星藓淋水後幾耐見到復綠？",o:["幾分鐘至一兩個鐘","一個月","一年","唔會復綠"],a:0,w:"快則幾分鐘，慢亦一兩個鐘，視乾燥程度。",t:"w"}
+  ]
+},
+{
+  id:"2-2", ch:2, day:9, name:"鼠尾藓：忌悶養", desc:"通風第一·密封必爛·冷氣要補濕",
+  rewardCard:"<b>鼠尾藓神卡：</b>鼠尾藓最怕悶熱唔通風。密封容器長期唔開蓋＝發霉腐爛。通風＋散射光＋微濕，三樣齊。",
+  rewardTeach:"<b>1分鐘講稿：</b>「鼠尾藓同星星藓唔同，佢怕悶。你密封個玻璃瓶唔開蓋，好快就會發霉。所以要做開放式，或者每日開蓋透氣。」",
+  qs:[
+    {q:"鼠尾藓最怕___。",o:["悶熱唔通風","散射光","微濕基質","室溫"],a:0,w:"悶＋濕＝真菌溫床，係最常見死因。",t:"h"},
+    {q:"密封玻璃瓶長期唔開蓋，苔藓容易___。",o:["發霉腐爛","開花","長高成樹","變蕨類"],a:0,w:"濕度 100%＋無空氣流動，霉菌先贏。",t:"h"},
+    {q:"室內冷氣環境擺開放式苔藓，要補___。",o:["噴霧保濕","強光","高溫","肥料"],a:0,w:"冷氣抽濕極快，每日噴霧係必要動作。",t:"u"},
+    {q:"苔藓變黃發黑，第一個要檢查___。",o:["通風同有冇積水","有冇開花","有冇果","根系深度"],a:0,w:"九成問題係通風不足或底層積水缺氧。",t:"u"}
+  ]
+},
+{
+  id:"2-3", ch:2, day:10, name:"水苔與泥炭藓", desc:"天然保水棉·鋪面·配土",
+  rewardCard:"<b>水苔神卡：</b>泥炭藓（水苔）細胞可儲大量水，係天然保水材料；鋪面保濕兼防濺泥；但長期積水會缺氧發臭。",
+  rewardTeach:"<b>1分鐘講稿：</b>「水苔就係天然嘅海綿，吸水可以吸到自己重量十幾倍。但佢保水太勁，所以一定要配疏鬆材料，唔係就會焗爛根。」",
+  qs:[
+    {q:"水苔（泥炭藓）最強項係___。",o:["吸水保水","提供果實","殺蟲","耐旱"],a:0,w:"死細胞有大空腔，可以儲大量水。",t:"u"},
+    {q:"盆面鋪水苔主要作用係___。",o:["保濕兼防濺泥","增加香氣","防蟲咬根","催花"],a:0,w:"同時減少水分蒸發同淋水時泥濺出。",t:"u"},
+    {q:"水苔長期積水會___。",o:["缺氧發臭爛根","自動排水","變成肥料","殺死蟲"],a:0,w:"保水太強＝缺氧，根部呼吸唔到就爛。",t:"h"},
+    {q:"用水苔配蘭石／樹皮，目的係___。",o:["兼顧透氣同保水","完全密封","純裝飾","降溫"],a:0,w:"一保水一透氣，兩者平衡。",t:"u"}
+  ]
+},
+{
+  id:"2-4", ch:2, day:11, name:"苔玉與鋪面", desc:"苔球製作·浸水瀝乾·舖面觀察",
+  rewardCard:"<b>苔玉神卡：</b>苔玉＝泥團外包苔藓；養護重點係「浸水後徹底瀝乾」＋通風；舖面苔藓係你嘅天然澆水提示器。",
+  rewardTeach:"<b>1分鐘講稿：</b>「苔玉就係一團泥，外面包一層苔藓。淋水要浸，浸完一定要瀝乾，唔係會發霉。苔藓乾咗變淺色，就係提你淋水。」",
+  qs:[
+    {q:"苔玉（苔球）核心係用___包住根部。",o:["苔藓＋泥","純石仔","塑膠","沙"],a:0,w:"泥團成形，外層苔藓包覆，唔用盆。",t:"u"},
+    {q:"苔玉日常養護關鍵係___。",o:["浸水後瀝乾＋保持通風","長期浸水","曝曬","密封"],a:0,w:"浸水補水、瀝乾防霉、通風防爛，三步。",t:"u"},
+    {q:"盆景舖苔藓可以幫你睇___。",o:["幾時需要淋水","幾時開花","幾時換盆","幾時施肥"],a:0,w:"苔藓變淺、變脆即係缺水訊號。",t:"u"},
+    {q:"舖面苔藓變黑，多數因為___。",o:["積水缺氧","太乾","太光","太凍"],a:0,w:"黑＝腐敗，通常底層積水唔透氣。",t:"h"}
+  ]
+},
+{
+  id:"2-5", ch:2, day:12, name:"微景觀：開放 vs 密封", desc:"兩種系統嘅風險與選材",
+  rewardCard:"<b>微景觀神卡：</b>密封瓶風險＝濕度過高發霉；開放式風險＝冷氣抽乾。做 SEN 體驗課最穩：開放式＋耐旱藓＋每日噴霧。",
+  rewardTeach:"<b>1分鐘講稿：</b>「密封瓶好睇但難養，濕度高易發霉；開放式易打理但要日日噴水。教班就用開放式，學員成功率高，唔會挫敗。」",
+  qs:[
+    {q:"密封生態瓶最大風險係___。",o:["濕度過高發霉","太乾","太光","太凍"],a:0,w:"水氣走唔出，霉菌先爆發。",t:"h"},
+    {q:"開放式擺件最大風險係___。",o:["冷氣抽乾水分","積水","太濕","缺氧"],a:0,w:"空氣流通＝水分蒸發快，要密啲補水。",t:"h"},
+    {q:"畀 SEN 學員做體驗課，最穩陣方案係___。",o:["開放式＋耐旱藓＋每日噴霧","密封瓶長期唔開","全日照","純水培"],a:0,w:"成功率＝自信心。開放式容錯高。",t:"u"},
+    {q:"微景觀底部鋪石層作用係___。",o:["儲水層兼排水","裝飾","施肥","防蟲"],a:0,w:"多余水沉降到底層，唔會浸住根部。",t:"u"}
+  ]
+},
+{
+  id:"R2", ch:2, day:13, name:"回爐 · 第2章抽查", desc:"實戰參數重測",
+  dynamic:"review", reviewCh:2,
+  rewardCard:"<b>回爐完成：</b>參數要記到可以即刻答客人。",
+  rewardTeach:"<b>1分鐘講稿：</b>把你嘅苔藓養護口訣講一次：星星藓怕乾、鼠尾藓怕悶、水苔怕積水、冷氣要補濕。",
+  qs:[]
+},
+{
+  id:"P2", ch:2, day:14, name:"週擂台 · 課室場景", desc:"家長／學員最常問嘅三條，你要即刻答",
+  rewardCard:"<b>擂台卡：</b>你能用一句話回應家長最常問嘅三條問題，就已經有導師說服力。",
+  rewardTeach:"<b>錄音任務：</b>模擬家長問「點解我個仔嗰瓶發霉？」，用30秒答完，要包含原因＋解決方法。",
+  qs:[
+    {q:"家長問：「點解買返去兩日就黃？」最可能答案係___。",o:["環境突變＋濕度不足","苔藓老化必死","水太多","品種錯"],a:0,w:"由高濕環境搬入冷氣房，蒸發量大增。",t:"u"},
+    {q:"家長問：「係咪要日日曬太陽？」正確答法係___。",o:["要散射光，唔好直曬","要全日直曬","完全唔要光","要燈照24小時"],a:0,w:"直曬會燒葉，全暗會褪色。",t:"u"},
+    {q:"學員做完微景觀，你要提醒最重要一件事係___。",o:["通風＋觀察顏色變化","每日施肥","每星期換泥","放雪櫃"],a:0,w:"教會佢觀察，比教佢淋水更重要。",t:"u"},
+    {type:"teach", t:"u", title:"口頭任務：回覆家長發霉問題", script:"「發霉通常係因為密封太久、水氣走唔出。你試下每日開蓋通風十分鐘，順手倒走底層積水。之後噴水唔好噴到苔藓濕透，微微濕就夠。」",prompt:"講完先打勾。"}
+  ]
+},
+
+/* ---------------- 第 3 章 蕨類升級包 ---------------- */
+{
+  id:"3-1", ch:3, day:15, name:"維管束升級包", desc:"有咗輸水管，所以可以長高",
+  gate:{
+    title:"入關四問：蕨類",
+    items:[
+      {label:"① 點飲水？", opts:["有維管束，根吸水再運上葉","成株表面吸水","靠菌根"], a:0},
+      {label:"② 點繁殖？", opts:["孢子，受精仍要水","種子","花粉"], a:0},
+      {label:"③ 生邊度？", opts:["陰濕林下、溪邊石縫","乾旱沙漠","鹽田"], a:0},
+      {label:"④ 有咩用？", opts:["觀賞、指示濕度、部分可食","做木材","做主食"], a:0}
+    ]
+  },
+  rewardCard:"<b>蕨類神卡：</b>維管束＋真根莖葉＝可以長高運水；但仍靠孢子繁殖、受精要水，所以鍾意陰濕。",
+  rewardTeach:"<b>1分鐘講稿：</b>「蕨類似苔藓嘅升級版：加咗輸水管，所以可以長高。但佢生仔仍然要水，所以唔會生喺乾旱地方。」",
+  qs:[
+    {q:"蕨類比苔藓多咗___。",o:["維管束","葉綠素","孢子","細胞壁"],a:0,w:"維管束係登陸後最大嘅一次升級。",t:"w"},
+    {q:"有維管束最大好處係___。",o:["可以長高運水","可以開花","可以有種子","可以食蟲"],a:0,w:"有輸水管，水同養分可以送上高處。",t:"w"},
+    {q:"蕨類有___。",o:["真根、真莖、真葉","只有假根","無葉","無莖"],a:0,w:"三樣真器官齊備，係同苔藓嘅分水嶺。",t:"w"},
+    {q:"蕨類繁殖仍然靠___。",o:["孢子","種子","花","果"],a:0,w:"唔開花唔結果，靠孢子。",t:"b"}
+  ]
+},
+{
+  id:"3-2", ch:3, day:16, name:"孢子囊群與孢子繁殖", desc:"葉背一粒粒係咩·點樣用孢子繁殖",
+  rewardCard:"<b>孢子神卡：</b>葉背褐黑色一粒粒＝孢子囊群；成熟散出孢子；孢子落在陰濕清潔基質上可長成原葉體再受精。",
+  rewardTeach:"<b>1分鐘講稿：</b>「蕨類葉底一粒粒啡色點，就係佢嘅孢子倉。孢子跌落陰濕泥面，會先長出一片心形小葉，之後先真正長出蕨葉。」",
+  qs:[
+    {q:"蕨類葉背一粒粒嘅結構叫___。",o:["孢子囊群","花苞","果實","氣孔"],a:0,w:"孢子囊群（sorus），內含大量孢子囊。",t:"b"},
+    {q:"成熟孢子囊群顏色通常係___。",o:["褐至黑","鮮紅","金黃","透明"],a:0,w:"由綠轉褐至黑，代表孢子成熟。",t:"b"},
+    {q:"蕨類受精需要___。",o:["水","風","昆蟲","完全唔需要"],a:0,w:"同苔藓一樣，精子要游水。",t:"b"},
+    {q:"用孢子繁殖蕨類，環境要___。",o:["陰濕＋清潔基質","乾燥強光","高溫悶罐","全水浸"],a:0,w:"孢子和原葉體極怕乾同污染。",t:"u"}
+  ]
+},
+{
+  id:"3-3", ch:3, day:17, name:"場景處方：室內蕨類點解枯", desc:"葉邊焦·黃葉·爛根三種症",
+  rewardCard:"<b>處方卡：</b>葉邊焦＝空氣太乾；整株黃＝積水缺氧；葉色淡＝光太弱。三種症，三種藥。",
+  rewardTeach:"<b>1分鐘講稿：</b>「蕨類葉邊焦係因為空氣乾，唔係缺水。整株黃就多數係盆土積水。呢兩個病，一個要加濕，一個要減水，方向完全相反。」",
+  qs:[
+    {q:"冷氣房蕨類葉邊焦枯，最可能係___。",o:["空氣太乾","太濕","缺光","缺肥"],a:0,w:"葉尖葉邊先焦，係典型低濕度症狀。",t:"u"},
+    {q:"蕨類最適宜嘅光照係___。",o:["明亮散射光","正午直射","全黑","強燈貼葉"],a:0,w:"原生環境係林下，鍾意散射光。",t:"h"},
+    {q:"蕨類淋水原則係___。",o:["保持微濕、唔積水","完全乾透再淋","長期浸水","只用噴霧代替淋水"],a:0,w:"盆土微濕即可，底盤積水等於慢性爛根。",t:"u"},
+    {q:"蕨類盆土最好用___。",o:["疏鬆透氣兼保水","黏重園土","純沙","純石"],a:0,w:"加珍珠岩／樹皮碎，兼顧透氣同保水。",t:"h"}
+  ]
+},
+{
+  id:"3-4", ch:3, day:18, name:"可食蕨 vs 有毒蕨", desc:"野外採食風險·安全底線",
+  rewardCard:"<b>安全卡：</b>野外蕨類唔可以單憑外形判斷可食。部分含原蕨苷等成分，需處理；香港郊野採食風險高，教學用途一律唔採。",
+  rewardTeach:"<b>1分鐘講稿：</b>「蕨類有啲食得，有啲有毒，而且外形好似。所以安全底線係：野外一律唔採、唔食。教班就講原理，唔講採集。」",
+  qs:[
+    {q:"野外採蕨最危險嘅錯誤係___。",o:["只憑外形認定可食","戴手套","帶圖鑑","問當地人"],a:0,w:"外形相似度極高，認錯就出事。",t:"u"},
+    {q:"部分蕨類含___，需要特別處理。",o:["原蕨苷等成分","維生素C","花青素","葉綠素"],a:0,w:"原蕨苷（ptaquiloside）係關注點之一。",t:"u"},
+    {q:"香港郊野採食植物，最穩陣做法係___。",o:["唔採、唔食","見綠就摘","問朋友","上網比圖即食"],a:0,w:"野外採食風險唔值得冒，尤其教學場景。",t:"u"},
+    {q:"觀賞蕨同食用蕨___。",o:["唔可以單靠外形判斷","完全一樣","顏色唔同就分到","氣味一定唔同"],a:0,w:"外形、顏色、氣味都唔可靠。",t:"u"}
+  ]
+},
+{
+  id:"3-5", ch:3, day:19, name:"香港常見蕨類", desc:"芒萁·石韋·巢蕨·環境閱讀",
+  rewardCard:"<b>本地卡：</b>芒萁（向陽山坡、酸性土）、石韋（石面附生）、巢蕨（樹幹鳥巢狀）。蕨類多＝陰濕＋蔭蔽。",
+  rewardTeach:"<b>1分鐘講稿：</b>「行山見到一大片芒萁，多數係向陽、土偏酸；見到石韋貼住石頭生，代表嗰度潮濕又蔭。蕨類係環境嘅指示牌。」",
+  qs:[
+    {q:"香港郊野常見、成片生長嘅蕨類之一係___。",o:["芒萁","仙人掌","紅樹","松樹"],a:0,w:"芒萁係香港山坡極常見嘅蕨。",t:"h"},
+    {q:"蕨類最常生喺___。",o:["陰濕林下、溪邊","乾旱山頂","鹽田","深水"],a:0,w:"要水受精＋怕強光，所以揀陰濕位。",t:"h"},
+    {q:"石韋類蕨多數附生喺___。",o:["石面或樹幹","水底","沙灘","旱地"],a:0,w:"附生＝貼住基質，靠濕氣同雨水。",t:"h"},
+    {q:"山邊石縫蕨類茂盛，通常代表___。",o:["潮濕蔭蔽","極乾旱","強日照","高鹽"],a:0,w:"蕨類茂盛＝水氣足、光唔猛。",t:"u"}
+  ]
+},
+{
+  id:"R3", ch:3, day:20, name:"回爐 · 第3章抽查", desc:"維管束＋孢子兩大支柱重測",
+  dynamic:"review", reviewCh:3,
+  rewardCard:"<b>回爐完成：</b>記住「加咗水管，但生仔仲要水」。",
+  rewardTeach:"<b>1分鐘講稿：</b>用一句話講清苔藓同蕨類嘅分別。",
+  qs:[]
+},
+{
+  id:"P3", ch:3, day:21, name:"週擂台 · 三列對比上集", desc:"苔藓 vs 蕨類 兩列先做起",
+  rewardCard:"<b>擂台卡：</b>你已經可以做出兩列對比：飲水方式、繁殖方式、實用價值。",
+  rewardTeach:"<b>錄音任務：</b>口述兩列對比，每列講30秒，唔准睇稿。",
+  qs:[
+    {q:"苔藓同蕨類最大分別係___。",o:["有冇維管束","有冇葉綠素","有冇細胞","有冇水"],a:0,w:"一條線就分開兩大類。",t:"w"},
+    {q:"苔藓同蕨類嘅共同點係___。",o:["都靠孢子繁殖、受精要水","都有花","都有種子","都有果"],a:0,w:"兩者都仲未擺脫水。",t:"b"},
+    {q:"如果客人問「點解蕨類可以種大盆，苔藓唔得？」你會答___。",o:["蕨類有維管束可以運水","蕨類食得多","蕨類有花","蕨類係樹"],a:0,w:"一句到位：有水管，所以可以高。",t:"u"},
+    {type:"teach", t:"u", title:"口頭任務：兩列對比", script:"「苔藓冇水管，靠成株吸水，永遠矮細；蕨類有水管，可以長高，但兩者都係用孢子繁殖、受精都要水。所以兩種都鍾意陰濕。」",prompt:"講完先打勾。"}
+  ]
+},
+
+/* ---------------- 第 4 章 松柏裸子區 ---------------- */
+{
+  id:"4-1", ch:4, day:22, name:"種子裸露", desc:"球果·種子無果皮·擺脫水",
+  gate:{
+    title:"入關四問：裸子植物",
+    items:[
+      {label:"① 點飲水？", opts:["維管束＋真根","成株表面吸水","靠菌根"], a:0},
+      {label:"② 點繁殖？", opts:["種子裸露，靠花粉唔靠水","孢子，要水","分裂"], a:0},
+      {label:"③ 生邊度？", opts:["山坡、耐旱耐寒","只生水邊","鹽田"], a:0},
+      {label:"④ 有咩用？", opts:["木材、松香、松子、觀賞","做主食","做藥丸"], a:0}
+    ]
+  },
+  rewardCard:"<b>裸子神卡：</b>種子裸露（着生球果鱗片）、靠花粉唔靠水受精、針葉抗旱，產木材、松香、松子、銀杏。",
+  rewardTeach:"<b>1分鐘講稿：</b>「松果唔係果，係球果。種子就咁裸露喺鱗片上，冇果皮包住。佢靠風吹花粉，唔使等落雨，所以可以生上高山。」",
+  qs:[
+    {q:"裸子植物嘅種子___。",o:["裸露，無果皮包住","包喺果實","藏喺葉背","生喺花心"],a:0,w:"「裸」＝種子裸露，係命名由來。",t:"w"},
+    {q:"松果其實係___。",o:["球果，種子着生鱗片上","果實","花","孢子囊"],a:0,w:"球果唔係果，係孢子葉集合成嘅構造。",t:"w"},
+    {q:"裸子植物靠___傳粉。",o:["花粉隨風","水","昆蟲","自身"],a:0,w:"風媒為主，所以花粉量極大。",t:"b"},
+    {q:"擺脫對水嘅依賴，令裸子可以___。",o:["生上高山旱地","只生水邊","只生沼澤","只生雨林"],a:0,w:"唔使水受精，就可以離開潮濕環境。",t:"h"}
+  ]
+},
+{
+  id:"4-2", ch:4, day:23, name:"花粉傳粉", desc:"由水到風：一次關鍵解放",
+  rewardCard:"<b>傳粉神卡：</b>花粉＝唔使游水嘅精子運載工具。風媒植物花粉量極大，代價係浪費，好處係可以離開水。",
+  rewardTeach:"<b>1分鐘講稿：</b>「苔藓同蕨類要靠水游精子，種子植物就用花粉。花粉輕，隨風飄，唔使等落雨。所以松樹可以生喺乾山頂。」",
+  qs:[
+    {q:"裸子受精唔再需要___。",o:["水","風","陽光","泥土"],a:0,w:"花粉管直接送精細胞，唔使游水。",t:"b"},
+    {q:"松樹花粉量極大，因為___。",o:["靠風傳粉成功率低","要吸引昆蟲","供人食用","防蟲"],a:0,w:"風媒係「大包圍」策略，要靠數量取勝。",t:"b"},
+    {q:"花粉傳粉令植物可以___。",o:["脫離水環境繁殖","長得更矮","唔需要根","唔需要光"],a:0,w:"呢一步係植物上陸嘅第二大解放。",t:"b"},
+    {q:"花粉過敏多集中喺___。",o:["春季","深冬","全年一樣","只有秋季"],a:0,w:"春季大量風媒花粉散播。",t:"u"}
+  ]
+},
+{
+  id:"4-3", ch:4, day:24, name:"松柏識別與產物", desc:"針葉成束·鱗葉·松香·松子",
+  rewardCard:"<b>松柏卡：</b>松＝針葉成束（2/3/5針一束）；柏＝鱗片狀葉貼枝。松香來自樹脂，松子係松樹種子。",
+  rewardTeach:"<b>1分鐘講稿：</b>「分松同柏最快嘅方法：松樹針葉一束束咁出；柏樹葉似魚鱗，貼住枝條。松香就係松樹流出來嘅樹脂。」",
+  qs:[
+    {q:"松樹針葉通常___。",o:["成束生長","單葉寬大","羽狀","完全無葉"],a:0,w:"2針、3針、5針一束，係分種嘅依據。",t:"h"},
+    {q:"松香來自___。",o:["松樹樹脂","松果殼","松針汁","樹皮粉"],a:0,w:"割取樹脂蒸餾而得。",t:"u"},
+    {q:"松子係___。",o:["松樹嘅種子","果實","花","孢子"],a:0,w:"松子＝種子，可食。",t:"u"},
+    {q:"柏類葉多數係___。",o:["鱗片狀緊貼枝條","針狀成束","闊葉","羽狀"],a:0,w:"鱗葉平貼，摸落扁平柔軟。",t:"h"}
+  ]
+},
+{
+  id:"4-4", ch:4, day:25, name:"銀杏・蘇鐵・活化石", desc:"古老裸子·雌雄異株",
+  rewardCard:"<b>活化石卡：</b>銀杏、蘇鐵都係裸子植物，古老且外形數億年變化不大。銀杏雌雄異株，雌株結果有臭味。",
+  rewardTeach:"<b>1分鐘講稿：</b>「銀杏係裸子植物，唔係開花果樹。佢雌雄分株，只有雌株先結臭果。蘇鐵外形似棕櫚，其實都係裸子。」",
+  qs:[
+    {q:"銀杏被稱為活化石，因為___。",o:["古老物種，現存近親極少","會開花","一年生","水生"],a:0,w:"銀杏綱只剩一目一種，極度孤立。",t:"h"},
+    {q:"銀杏屬於___。",o:["裸子植物","被子植物","蕨類","苔藓"],a:0,w:"種子裸露，係裸子。",t:"w"},
+    {q:"蘇鐵外形似棕櫚，實際屬於___。",o:["裸子植物","棕櫚科","蕨類","苔藓"],a:0,w:"蘇鐵係古老裸子，同棕櫚只係外形似。",t:"w"},
+    {q:"銀杏雌雄___。",o:["異株（分公母樹）","同株","無性別","隨季節變"],a:0,w:"所以要結果必須有雌株，街邊多數種雄株避臭。",t:"b"}
+  ]
+},
+{
+  id:"R4", ch:4, day:26, name:"回爐 · 第4章抽查", desc:"裸子三支柱重測",
+  dynamic:"review", reviewCh:4,
+  rewardCard:"<b>回爐完成：</b>種子裸露＋花粉唔靠水＋球果，三樣就夠。",
+  rewardTeach:"<b>1分鐘講稿：</b>用一句話講清裸子同蕨類嘅分別。",
+  qs:[]
+},
+
+/* ---------------- 第 5 章 花果被子場 ---------------- */
+{
+  id:"5-1", ch:5, day:27, name:"花與傳粉", desc:"果皮包種子·花係繁殖工具",
+  gate:{
+    title:"入關四問：被子植物",
+    items:[
+      {label:"① 點飲水？", opts:["維管束＋真根","成株表面吸水","靠菌根"], a:0},
+      {label:"② 點繁殖？", opts:["種子包喺果實，花幫傳粉","孢子要水","分裂"], a:0},
+      {label:"③ 生邊度？", opts:["幾乎所有陸地環境","只生水邊","只生極地"], a:0},
+      {label:"④ 有咩用？", opts:["糧食、蔬果、香料、藥材、木材","只做木材","只做觀賞"], a:0}
+    ]
+  },
+  rewardCard:"<b>被子神卡：</b>種子包喺果實（有果皮）；有花，靠花吸引傳粉者；傳粉同傳播效率最高，所以種類最多、最實用。",
+  rewardTeach:"<b>1分鐘講稿：</b>「被子植物最大特徵係：種子有果皮包住。花就係佢嘅廣告牌，用顏色同香味請昆蟲幫手傳粉。」",
+  qs:[
+    {q:"被子植物嘅種子包喺___。",o:["果實","球果","孢子囊","假根"],a:0,w:"果皮包住種子，係被子植物定義性特徵。",t:"w"},
+    {q:"花嘅主要功能係___。",o:["吸引傳粉者完成繁殖","裝飾","吸水","固定"],a:0,w:"顏色、氣味、花蜜都係為傳粉服務。",t:"b"},
+    {q:"顏色鮮艷有香味嘅花，多數靠___傳粉。",o:["昆蟲雀鳥","風","水","自己"],a:0,w:"動物媒花通常大、艷、有蜜。",t:"b"},
+    {q:"禾本科（如稻米）花唔顯眼，靠___傳粉。",o:["風","昆蟲","鳥","水"],a:0,w:"風媒花唔需要吸引，所以細而無味。",t:"b"}
+  ]
+},
+{
+  id:"5-2", ch:5, day:28, name:"果實與種子傳播", desc:"風·水·動物·彈射四種策略",
+  rewardCard:"<b>傳播卡：</b>翅果靠風、椰果靠水、漿果靠動物食後排出、鉤刺靠黏附、豆莢靠彈射。果實＝種子嘅交通工具。",
+  rewardTeach:"<b>1分鐘講稿：</b>「果實唔止係保護，仲係交通工具。有啲生翼靠風，有啲生鉤黏住你條褲，有啲好甜吸引雀鳥食完幫手播種。」",
+  qs:[
+    {q:"果實主要幫植物___種子。",o:["傳播","吸水","光合作用","呼吸"],a:0,w:"保護＋傳播，兩大功能。",t:"b"},
+    {q:"帶鉤刺嘅果實多靠___傳播。",o:["黏附動物皮毛","風力","水力","自身彈射"],a:0,w:"鈎刺係典型附著傳播。",t:"b"},
+    {q:"漿果顏色鮮艷，主要吸引___。",o:["雀鳥動物食後散播","昆蟲寄生","真菌分解","陽光"],a:0,w:"動物消化道傳播，排泄物順便施肥。",t:"b"},
+    {q:"翅果（如楓樹）主要靠___。",o:["風","水","動物","彈射"],a:0,w:"薄翅增加空氣阻力，隨風旋轉飄遠。",t:"b"}
+  ]
+},
+{
+  id:"5-3", ch:5, day:29, name:"香港常見食用香料", desc:"薑·辣椒·薄荷·見乾見濕",
+  rewardCard:"<b>食用卡：</b>薑食地下莖、辣椒食果、薄荷食葉；全部係被子植物。淋花「見乾見濕」，最怕積水爛根。",
+  rewardTeach:"<b>1分鐘講稿：</b>「薑、辣椒、薄荷、九層塔，全部都係被子植物。薑你食嘅係地下莖，辣椒食果，薄荷食葉——同一個器官系統，唔同部位。」",
+  qs:[
+    {q:"薑、辣椒、薄荷多數屬於___。",o:["被子植物","裸子植物","蕨類","苔藓"],a:0,w:"有花有果，全部係被子植物。",t:"w"},
+    {q:"薑我哋食用嘅部分係___。",o:["地下莖","果實","花","種子"],a:0,w:"薑係根狀莖（地下莖），唔係根。",t:"u"},
+    {q:"薄荷香氣主要來自___。",o:["葉片精油","果實","根","花蜜"],a:0,w:"葉面腺體分泌揮發油。",t:"u"},
+    {q:"淋花「見乾見濕」最怕___。",o:["積水爛根","有散射光","通風良好","泥土微濕"],a:0,w:"根部缺氧係室內植物頭號殺手。",t:"u"}
+  ]
+},
+{
+  id:"5-4", ch:5, day:30, name:"終極導師擂台", desc:"三大升級＋三列對比＋講畀外行聽",
+  rewardCard:"<b>終極導師卡：</b>苔藓→蕨類＝加維管束；蕨類→種子＝受精唔靠水；裸子→被子＝加果皮保護。三步走完，你就識分全宇宙嘅植物大類。",
+  rewardTeach:"<b>終極講稿：</b>「植物上陸做咗三件事：第一，加輸水管，所以可以長高；第二，用花粉代替游水精子，所以唔使等落雨；第三，用果實包住種子，所以種子有得食有得走。記住呢三步，你見到任何植物都分得到類。」",
+  qs:[
+    {q:"苔藓→蕨類最大升級係有冇___。",o:["維管束","葉綠素","孢子","細胞壁"],a:0,w:"第一步：加水管。",t:"w"},
+    {q:"蕨類→種子植物最大升級係受精唔再靠___。",o:["水","風","陽光","泥土"],a:0,w:"第二步：花粉代替游水。",t:"b"},
+    {q:"裸子→被子最大升級係種子有冇___包住。",o:["果皮","假根","孢子囊","氣孔"],a:0,w:"第三步：加果皮保護兼傳播。",t:"w"},
+    {q:"外行問「點解苔藓長唔高？」，一句答___。",o:["冇維管束運水","冇葉綠素","唔識開花","只食蟲"],a:0,w:"呢條係你嘅招牌答案。",t:"w"},
+    {type:"teach", t:"u", title:"終極任務：五分鐘外行課", script:"「想像植物上陸係打機升級：第一關苔藓，冇水管，只可以貼地做地毯；第二關蕨類，買咗水管，可以長高，但生仔仲要等落雨；第三關種子植物，改用花粉，唔使等雨，於是上到高山；第四關被子植物，幫種子加個果實做背包，有得食有得走，所以今日你食嘅嘢九成係佢。」",prompt:"錄完五分鐘先打勾。呢個就係你嘅第一課教材。"}
+  ]
 }
-function drawMap(){
-  const g=document.getElementById("grid");g.innerHTML="";
-  L.forEach((lv,i)=>{
-    const ok=i<S.u, done=S.c.includes(lv.id);
-    const d=document.createElement("div");
-    d.className="card"+(ok?"":" lock")+(done?" done":"");
-    d.innerHTML=`<div><div class="t">${lv.n}</div><div class="d">${lv.d}</div></div><div class="b">${done?"✅ 已過":ok?"▶ 開打":"🔒 未解鎖"}</div>`;
-    if(ok)d.onclick=()=>start(i);
-    g.appendChild(d);
+
+];
+</script>
+<script>
+/* ================= 存档 ================= */
+const STORE_KEY = "plantGameV2";
+const MAX_XP = 3600;
+const RANKS = [[0,"苔蘚學徒"],[300,"苔蘚行者"],[700,"蕨類探險家"],[1200,"種子學徒"],[1900,"植物通"],[2700,"植物導師"]];
+
+function blankSave(){
+  return {
+    xp:0, done:[], wrong:{}, teach:[], spoken:[], seen:{}, gate:{}, days:{}, combo:0,
+    dim:{ w:{ok:0,all:0}, b:{ok:0,all:0}, h:{ok:0,all:0}, u:{ok:0,all:0} }
+  };
+}
+function loadSave(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return blankSave();
+    const s = JSON.parse(raw);
+    const b = blankSave();
+    ["xp","done","wrong","teach","spoken","seen","gate","days","combo"].forEach(k=>{
+      if(s[k]!==undefined && s[k]!==null) b[k]=s[k];
+    });
+    if(s.dim) ["w","b","h","u"].forEach(k=>{ if(s.dim[k]) b.dim[k]=s.dim[k]; });
+    return b;
+  }catch(e){ return blankSave(); }
+}
+let save = loadSave();
+function persist(){ try{ localStorage.setItem(STORE_KEY, JSON.stringify(save)); }catch(e){} }
+
+function todayKey(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+function markToday(){ save.days[todayKey()] = 1; }
+function streakCount(){
+  let n = 0, d = new Date();
+  if(!save.days[todayKey()]) d.setDate(d.getDate()-1);
+  for(let i=0;i<400;i++){
+    const p = n2 => String(n2).padStart(2,"0");
+    const k = d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+    if(save.days[k]){ n++; d.setDate(d.getDate()-1); } else break;
+  }
+  return n;
+}
+
+/* ================= 状态 ================= */
+let curLevel = null, qIndex = 0, selected = null, answered = false, firstTry = true;
+let gateSel = [], gateLevelIndex = -1;
+let reviewPool = null;
+
+function levelIndexById(id){ return LEVELS.findIndex(l=>l.id===id); }
+function isUnlocked(i){ return i===0 || save.done.includes(LEVELS[i-1].id); }
+function levelQs(lv){ return lv.qs || []; }
+
+/* ================= 顶栏 ================= */
+function updateHeader(){
+  document.getElementById("xpText").textContent = save.xp;
+  document.getElementById("xpBar").style.width = Math.min(100,(save.xp/MAX_XP)*100)+"%";
+  let rk = RANKS[0][1];
+  RANKS.forEach(r=>{ if(save.xp>=r[0]) rk=r[1]; });
+  document.getElementById("rankText").textContent = rk;
+  document.getElementById("doneCount").textContent = save.done.length;
+  document.getElementById("streakCount").textContent = streakCount();
+  document.getElementById("wrongCount").textContent = Object.keys(save.wrong).length;
+  document.getElementById("teachCount").textContent = save.teach.length;
+}
+
+/* ================= 地图 ================= */
+function renderMap(){
+  const box = document.getElementById("chapterList");
+  box.innerHTML = "";
+  CHAPTERS.forEach(ch=>{
+    const list = LEVELS.filter(l=>l.ch===ch.id);
+    if(!list.length) return;
+    const doneN = list.filter(l=>save.done.includes(l.id)).length;
+
+    const wrap = document.createElement("div");
+    wrap.className = "chapter";
+
+    const head = document.createElement("div");
+    head.className = "ch-head";
+    head.innerHTML = `<span class="ch-dot" style="background:${doneN===list.length?'#a8ff78':'#2a8058'}"></span>
+      <span class="ch-title">第${ch.id}章 · ${ch.name}</span>
+      <span class="ch-days">${ch.days} · ${doneN}/${list.length}</span>`;
+    wrap.appendChild(head);
+
+    const sub = document.createElement("div");
+    sub.className = "ch-sub";
+    sub.textContent = ch.sub;
+    wrap.appendChild(sub);
+
+    list.forEach(lv=>{
+      const gi = levelIndexById(lv.id);
+      const unlocked = isUnlocked(gi);
+      const done = save.done.includes(lv.id);
+      const card = document.createElement("div");
+      card.className = "lv"+(done?" done":"")+(unlocked?"":" locked");
+      const badge = done ? '<span class="badge">✅ 已通關</span>'
+        : unlocked ? '<span class="badge go">▶ 開打</span>'
+        : '<span class="badge lock">🔒 未解鎖</span>';
+      card.innerHTML = `<div><div class="lv-day">Day ${lv.day}</div>
+        <div class="lv-title">${lv.name}</div>
+        <div class="lv-desc">${lv.desc}</div></div>${badge}`;
+      if(unlocked) card.onclick = ()=>startLevel(gi);
+      wrap.appendChild(card);
+    });
+    box.appendChild(wrap);
   });
 }
-function scr(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("on"));document.getElementById(id).classList.add("on")}
-function toMap(){scr("map");drawMap()}
-function start(i){li=i;qi=0;S.combo=0;document.getElementById("lname").textContent=L[i].n;scr("game");showQ()}
 
-function showQ(){
-  const lv=L[li],q=lv.qs[qi];ansd=false;sel=null;
-  document.getElementById("prog").textContent=`題目 ${qi+1} / ${lv.qs.length}`;
-  document.getElementById("combo").textContent=S.combo>1?`🔥 連擊 x${S.combo}`:"";
-  const ex=document.getElementById("exp");ex.style.display="none";
-  document.getElementById("nxt").style.display="none";
-  const sub=document.getElementById("sub");sub.style.display="inline-block";sub.disabled=true;
-  document.getElementById("qbox").innerHTML=q.q.replace("___",`<span class="blank" id="blk">？</span>`);
-  const ob=document.getElementById("opts");ob.innerHTML="";
-  q.o.forEach(o=>{
-    const b=document.createElement("div");b.className="opt";b.textContent=o;
-    b.onclick=()=>{
-      if(ansd)return;sel=o;
-      ob.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel"));
-      b.classList.add("sel");document.getElementById("blk").textContent=o;sub.disabled=false;
-    };
-    ob.appendChild(b);
-  });
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
 }
-function submit(){
-  if(ansd||!sel)return;
-  const q=L[li].qs[qi],ex=document.getElementById("exp");
-  if(sel===q.a){
-    ansd=true;S.combo++;const gain=20+Math.min(S.combo,5)*5;S.xp+=gain;save();head();
-    beep(880,.08);tip(`✅ 啱！+${gain} XP ${S.combo>1?"連擊 x"+S.combo:""}`);
-    document.querySelectorAll(".opt").forEach(x=>{if(x.textContent===q.a)x.classList.add("sel")});
-    ex.style.display="block";ex.innerHTML=`<b>人話解釋：</b>${q.e}`;
-    document.getElementById("sub").style.display="none";document.getElementById("nxt").style.display="inline-block";
+function backToMap(){
+  reviewPool = null;
+  curLevel = null;
+  renderMap(); updateHeader(); showScreen("mapScreen");
+}
+
+/* ================= 进入关卡 ================= */
+function startLevel(index){
+  const lv = LEVELS[index];
+  reviewPool = null;
+  if(lv.dynamic==="review"){ lv.qs = buildReview(lv.reviewCh); }
+  if(lv.gate && !save.gate[lv.id]){ openGate(index); return; }
+  beginLevel(index);
+}
+function beginLevel(index){
+  curLevel = index; qIndex = 0; selected = null; answered = false; firstTry = true;
+  save.combo = 0; persist();
+  document.getElementById("levelLabel").textContent = LEVELS[index].name;
+  showScreen("gameScreen");
+  renderQuestion();
+}
+
+/* ================= 四问闸门 ================= */
+function openGate(index){
+  gateLevelIndex = index;
+  const lv = LEVELS[index];
+  gateSel = new Array(lv.gate.items.length).fill(-1);
+  document.getElementById("gateTitle").textContent = lv.gate.title;
+  document.getElementById("gateExplain").style.display = "none";
+  const body = document.getElementById("gateBody");
+  body.innerHTML = "";
+  lv.gate.items.forEach((it,qi)=>{
+    const d = document.createElement("div");
+    d.className = "gate-item";
+    d.innerHTML = `<div class="gate-label">${it.label}</div><div class="gate-opts" id="gopts${qi}"></div>`;
+    body.appendChild(d);
+    it.opts.forEach((op,oi)=>{
+      const b = document.createElement("div");
+      b.className = "gopt";
+      b.textContent = op;
+      b.onclick = ()=>{
+        gateSel[qi] = oi;
+        document.querySelectorAll("#gopts"+qi+" .gopt").forEach(x=>x.classList.remove("sel"));
+        b.classList.add("sel");
+      };
+      d.querySelector("#gopts"+qi).appendChild(b);
+    });
+  });
+  showScreen("gateScreen");
+}
+function submitGate(){
+  const lv = LEVELS[gateLevelIndex];
+  let allRight = true, firstWrong = -1;
+  lv.gate.items.forEach((it,qi)=>{
+    const nodes = document.querySelectorAll("#gopts"+qi+" .gopt");
+    nodes.forEach((n,oi)=>{
+      n.classList.remove("err","right");
+      if(oi===it.a) n.classList.add("right");
+      if(oi===gateSel[qi] && oi!==it.a){ n.classList.add("err"); }
+    });
+    if(gateSel[qi]!==it.a){ allRight = false; if(firstWrong<0) firstWrong=qi; }
+  });
+  const ex = document.getElementById("gateExplain");
+  ex.style.display = "block";
+  if(allRight){
+    save.gate[lv.id] = true; save.xp += 30; persist(); updateHeader(); beep(880,0.08);
+    ex.innerHTML = "<b>開閘成功！+30 XP</b><br>四問就係你嘅母版：點飲水、點繁殖、生邊度、有咩用。以後每見一種植物，都問呢四條。";
+    toast("🚪 開閘！+30 XP");
+    setTimeout(()=>beginLevel(gateLevelIndex), 900);
   }else{
-    S.combo=0;save();document.getElementById("combo").textContent="";
-    const w=[...document.querySelectorAll(".opt")].find(x=>x.textContent===sel);
-    if(w){w.classList.add("bad");setTimeout(()=>w.classList.remove("bad"),350)}
-    beep(180,.12);tip("❌ 唔中，再試下，唔扣分！");
+    ex.innerHTML = `<b>再睇一次第 ${firstWrong+1} 問。</b><br>綠色係正確答案。四問係母版，錯咗唔緊要，但要知點解——呢四條會跟你成世。`;
+    beep(180,0.12);
   }
 }
-function next(){
-  qi++;if(qi>=L[li].qs.length)finishLevel();else showQ();
+
+/* ================= 出题 ================= */
+function renderQuestion(){
+  const lv = LEVELS[curLevel];
+  const qs = levelQs(lv);
+  const q = qs[qIndex];
+  selected = null; answered = false; firstTry = true;
+
+  const boxQ = document.getElementById("questionBox");
+  const boxO = document.getElementById("optionsBox");
+  const exp = document.getElementById("explainBox");
+  const teach = document.getElementById("teachBox");
+  const fig = document.getElementById("figBox");
+  exp.style.display = "none"; teach.style.display = "none"; fig.style.display = "none";
+  document.getElementById("qProgress").textContent = `第 ${qIndex+1} / ${qs.length} 題`;
+  document.getElementById("comboText").textContent = save.combo>1 ? `🔥 連擊 x${save.combo}` : "";
+
+  if(q.type==="teach"){
+    boxQ.textContent = q.title;
+    boxO.innerHTML = "";
+    document.getElementById("answerActions").style.display = "none";
+    teach.style.display = "block";
+    teach.innerHTML = `<div class="teach-script"><b>講稿骨架：</b><br>${q.script}</div>
+      <div class="small" style="margin-bottom:10px">${q.prompt}</div>
+      <div class="actions">
+        <button class="btn-gold" onclick="doTeach()">我講完啦 · +120 XP</button>
+        <button class="btn-ghost" onclick="skipTeach()">下次再講</button>
+      </div>`;
+    return;
+  }
+
+  document.getElementById("answerActions").style.display = "flex";
+  document.getElementById("submitBtn").style.display = "inline-block";
+  document.getElementById("submitBtn").disabled = true;
+  document.getElementById("nextBtn").style.display = "none";
+
+  if(q.img && ICON[q.img]){
+    fig.style.display = "block";
+    fig.innerHTML = ICON[q.img];
+  }
+  boxQ.innerHTML = q.q.replace("___", '<span class="blank" id="blankSlot">？</span>');
+
+  boxO.innerHTML = "";
+  q.o.forEach((op,i)=>{
+    const b = document.createElement("div");
+    b.className = "opt";
+    b.textContent = op;
+    b.onclick = ()=>{
+      if(answered) return;
+      selected = i;
+      document.querySelectorAll(".opt").forEach(x=>x.classList.remove("selected"));
+      b.classList.add("selected");
+      document.getElementById("blankSlot").textContent = op;
+      document.getElementById("submitBtn").disabled = false;
+    };
+    boxO.appendChild(b);
+  });
 }
+
+function keyOf(lv, i){ return lv.id+"#"+i; }
+
+function submitAnswer(){
+  if(answered || selected===null) return;
+  const lv = LEVELS[curLevel];
+  const qs = levelQs(lv);
+  const q = qs[qIndex];
+  const exp = document.getElementById("explainBox");
+  const k = q._src ? (q._src.lid+"#"+q._src.i) : keyOf(lv, qIndex);
+  const isFirst = !save.seen[k];
+
+  if(isFirst){
+    save.seen[k] = 1;
+    if(q.t){ save.dim[q.t].all++; }
+  }
+
+  if(selected === q.a){
+    answered = true;
+    save.combo++;
+    const gain = 20 + Math.min(save.combo,5)*5;
+    save.xp += gain;
+    delete save.wrong[k];
+    if(q.t && save.seen[k]===1 && !save.seen["ok:"+k]){ save.dim[q.t].ok++; save.seen["ok:"+k]=1; }
+    markToday(); persist(); updateHeader();
+    beep(880,0.08);
+    toast(`✅ 啱！+${gain} XP`+(save.combo>1?`  連擊 x${save.combo}`:""));
+    document.querySelectorAll(".opt").forEach((o,i)=>{ if(i===q.a) o.classList.add("selected"); });
+    exp.style.display = "block";
+    exp.innerHTML = `<b>人話解釋：</b>${q.w}`;
+    document.getElementById("submitBtn").style.display = "none";
+    document.getElementById("nextBtn").style.display = "inline-block";
+  }else{
+    answered = true;
+    save.combo = 0;
+    const src = q._src ? q._src : { lid: lv.id, i: qIndex };
+    save.wrong[k] = { lid: src.lid, i: src.i };
+    if(isFirst) save.seen[k] = 2;
+    persist(); updateHeader();
+    document.getElementById("comboText").textContent = "";
+    const nodes = document.querySelectorAll(".opt");
+    if(nodes[selected]){
+      nodes[selected].classList.add("wrong");
+      setTimeout(()=>nodes[selected].classList.remove("wrong"),350);
+    }
+    if(nodes[selected]) nodes[selected].classList.add("badsel");
+    if(nodes[q.a]) nodes[q.a].classList.add("selected");
+    const slotEl = document.getElementById("blankSlot");
+    if(slotEl) slotEl.textContent = q.o[q.a];
+    exp.style.display = "block";
+    exp.innerHTML = `<b>正確答案：${q.o[q.a]}</b><br><b>點解：</b>${q.w}<br><span style="color:#9dd9ba">已放入錯題本，之後可以重點重練。</span>`;
+    document.getElementById("submitBtn").style.display = "none";
+    document.getElementById("nextBtn").style.display = "inline-block";
+    beep(180,0.12);
+    toast("❌ 唔中，答案同解釋睇下面");
+  }
+}
+
+function nextQuestion(){
+  const lv = LEVELS[curLevel];
+  qIndex++;
+  if(qIndex >= levelQs(lv).length) finishLevel(); else renderQuestion();
+}
+
+function doTeach(){
+  const lv = LEVELS[curLevel];
+  const spk = (lv ? lv.id : "X") + ":" + qIndex;
+  if(!save.spoken.includes(spk)){ save.spoken.push(spk); save.xp += 120; }
+  if(lv && !save.teach.includes(lv.id)) save.teach.push(lv.id);
+  markToday(); persist(); updateHeader();
+  beep(1046,0.1); setTimeout(()=>beep(1318,0.14),110);
+  toast("🗣️ 教學成就 +120 XP");
+  nextQuestion();
+}
+function skipTeach(){
+  toast("跳過：講得出先算真識，記得下次補");
+  nextQuestion();
+}
+
+/* ================= 过关 ================= */
 function finishLevel(){
-  const lv=L[li];
-  if(!S.c.includes(lv.id))S.c.push(lv.id);
-  if(S.u<li+2)S.u=li+2;
-  S.xp+=50;save();head();beep(1046,.12);setTimeout(()=>beep(1318,.16),120);
-  document.getElementById("mt").textContent=`🎉 ${lv.n} 過關！`;
-  document.getElementById("ms").textContent="全部題目完成 · 額外 +50 XP · 解鎖成就卡";
-  document.getElementById("mc").innerHTML=lv.rc;
-  document.getElementById("mteach").innerHTML=lv.rt;
-  const tb=document.getElementById("teachBtn");tb.disabled=false;tb.textContent="我講完啦！+100 XP";
-  document.getElementById("modal").classList.add("on");
+  const lv = LEVELS[curLevel];
+  if(!lv){
+    toast("📕 錯題清完一輪，返地圖繼續");
+    backToMap();
+    return;
+  }
+  const already = save.done.includes(lv.id);
+  if(!already){ save.done.push(lv.id); save.xp += 50; }
+  markToday(); persist(); updateHeader();
+  beep(1046,0.12); setTimeout(()=>beep(1318,0.16),120);
+
+  document.getElementById("rewardTitle").textContent = `🎉 ${lv.name} 過關！`;
+  document.getElementById("rewardSub").textContent = already ? "重刷完成" : "首次通關 · 額外 +50 XP · 解鎖成就卡";
+  document.getElementById("rewardCard").innerHTML = lv.rewardCard || "";
+  document.getElementById("rewardTeach").innerHTML = lv.rewardTeach || "";
+  const btn = document.getElementById("teachDoneBtn");
+  btn.disabled = false;
+  if(save.teach.includes(lv.id)){ btn.disabled = true; btn.textContent = "已講過 ✓"; }
+  else{ btn.textContent = "我講完啦！+100 XP"; }
+  document.getElementById("rewardModal").classList.add("show");
 }
+
 function finishTeach(){
-  const b=document.getElementById("teachBtn");if(b.disabled)return;b.disabled=true;
-  S.xp+=100;save();head();beep(1568,.15);tip("🗣️ 教學成就達成！+100 XP");
+  const lv = LEVELS[curLevel];
+  const btn = document.getElementById("teachDoneBtn");
+  if(btn.disabled) return;
+  btn.disabled = true;
+  if(!save.teach.includes(lv.id)){ save.teach.push(lv.id); save.xp += 100; }
+  markToday(); persist(); updateHeader();
+  beep(1568,0.15);
+  toast("🗣️ 教學成就達成！+100 XP");
   setTimeout(()=>{
-    document.getElementById("modal").classList.remove("on");
-    scr("map");drawMap();
-    if(S.c.length===L.length)setTimeout(()=>alert("🏆 全部關卡通關！\n你已成為街坊植物導師。\n總 XP："+S.xp+"\n\n記住三大升級：加維管束 → 種子唔使等雨 → 果實包種子。"),350);
-  },450);
+    document.getElementById("rewardModal").classList.remove("show");
+    backToMap();
+    if(save.done.length === LEVELS.length){
+      setTimeout(()=>alert("🏆 30日全部通關！\n你已經係街坊植物導師。\n總 XP："+save.xp+"\n\n三大升級：加維管束 → 種子唔使等雨 → 果實包住種子。"),350);
+    }
+  },420);
 }
-function closeModal(){document.getElementById("modal").classList.remove("on");toMap()}
-function reset(){
-  if(!confirm("確定重置全部進度？"))return;
-  S={xp:0,u:1,c:[],combo:0};save();head();drawMap();scr("map");
+function closeRewardToMap(){
+  document.getElementById("rewardModal").classList.remove("show");
+  backToMap();
 }
-let tm;
-function tip(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tm);tm=setTimeout(()=>t.classList.remove("on"),1400)}
-let ac;
-function beep(f,d){
+
+/* ================= 回炉 ================= */
+function buildReview(chId){
+  const pool = [];
+  LEVELS.filter(l=>l.ch===chId && !l.dynamic).forEach(lv=>{
+    (lv.qs||[]).forEach((q,i)=>{
+      if(q.type!=="teach") pool.push({ lv, i, q, wrong: !!save.wrong[lv.id+"#"+i] });
+    });
+  });
+  const wrongs = pool.filter(p=>p.wrong).sort(()=>Math.random()-0.5);
+  const others = pool.filter(p=>!p.wrong).sort(()=>Math.random()-0.5);
+  const picked = wrongs.concat(others).slice(0, Math.min(6, pool.length));
+  return picked.map(p=>({
+    q:p.q.q, o:p.q.o, a:p.q.a, w:p.q.w, t:p.q.t,
+    img:p.q.img,
+    _src:{ lid:p.lv.id, i:p.i }
+  }));
+}
+
+/* 提交回炉题时，错题本同步 */
+const _origSubmit = submitAnswer;
+
+/* 错题本入口 */
+function openWrongBook(){
+  const keys = Object.keys(save.wrong);
+  if(!keys.length){ toast("📕 錯題本係空嘅，繼續打關啦"); return; }
+  const qs = [];
+  keys.forEach(k=>{
+    const w = save.wrong[k];
+    const lv = LEVELS.find(l=>l.id===w.lid);
+    if(!lv || !lv.qs || !lv.qs[w.i]) return;
+    const q = lv.qs[w.i];
+    if(q.type==="teach") return;
+    qs.push({ q:q.q, o:q.o, a:q.a, w:q.w, t:q.t, img:q.img, _src:{lid:lv.id,i:w.i} });
+  });
+  if(!qs.length){ toast("📕 錯題都係口頭題，去講一次啦"); return; }
+  curLevel = -1;
+  reviewPool = { id:"WRONG", name:"錯題本 · 重點重練", qs: qs.sort(()=>Math.random()-0.5) };
+  qIndex = 0; selected = null; answered = false;
+  document.getElementById("levelLabel").textContent = reviewPool.name;
+  showScreen("gameScreen");
+  renderQuestion();
+}
+
+/* levelQs 兼容错题本与回炉 */
+const _levelQs = levelQs;
+levelQs = function(lv){
+  if(reviewPool) return reviewPool.qs;
+  if(!lv) return [];
+  return lv.qs || [];
+};
+
+/* ================= 雷达 ================= */
+function openRadar(){
+  const names = { w:"飲水/結構", b:"繁殖", h:"生境", u:"用途/實戰" };
+  let html = "";
+  ["w","b","h","u"].forEach(k=>{
+    const d = save.dim[k];
+    const pct = d.all ? Math.round(d.ok/d.all*100) : 0;
+    html += `<div class="radar-row"><div class="radar-name">${names[k]}</div>
+      <div class="radar-track"><div class="radar-fill" style="width:${pct}%"></div></div>
+      <div class="radar-val">${pct}%</div></div>`;
+  });
+  const teachTotal = LEVELS.reduce((n,l)=>n+(l.qs||[]).filter(q=>q.type==="teach").length,0);
+  const teachPct = teachTotal ? Math.min(100, Math.round(save.spoken.length/teachTotal*100)) : 0;
+  html += `<div class="radar-row"><div class="radar-name">輸出力</div>
+    <div class="radar-track"><div class="radar-fill" style="width:${teachPct}%"></div></div>
+    <div class="radar-val">${teachPct}%</div></div>`;
+
+  const done = save.done.length;
+  html += `<div class="hr"></div>
+    <div class="small">進度：${done} / ${LEVELS.length} 關（${Math.round(done/LEVELS.length*100)}%）<br>
+    連擊紀錄：${save.combo}<br>
+    連續學習：${streakCount()} 日<br>
+    錯題待清：${Object.keys(save.wrong).length} 條<br>
+    口頭輸出：${save.spoken.length} 次</div>
+    <div class="hr"></div>
+    <div class="small"><b style="color:#a8ff78">月底核帳三指標：</b><br>
+    ① 系統度：可以唔睇資料畫出「苔藓→蕨類→裸子→被子」四步圖<br>
+    ② 記憶量：隨口講出 20–30 個實用知識點<br>
+    ③ 輸出力：連續講 3–5 分鐘，外行聽得明</div>`;
+
+  document.getElementById("infoTitle").textContent = "📊 能力雷達";
+  document.getElementById("infoBody").innerHTML = html;
+  document.getElementById("infoModal").classList.add("show");
+}
+
+/* ================= 存档 ================= */
+function openSave(){
+  const json = JSON.stringify(save);
+  document.getElementById("infoTitle").textContent = "💾 存檔備份";
+  document.getElementById("infoBody").innerHTML = `
+    <div class="small" style="margin-bottom:10px">
+      進度自動存在你呢部機嘅瀏覽器。想換機、換網址、傳畀朋友都用得——複製下面文字，貼去新機「匯入」就復原。
+    </div>
+    <textarea id="saveBox">${json}</textarea>
+    <div class="actions" style="margin-top:10px">
+      <button class="btn-main" onclick="copySave()">📋 複製存檔</button>
+      <button class="btn-ghost" onclick="downloadSave()">⬇️ 下載 .json</button>
+      <button class="btn-ghost" onclick="doImport()">📥 匯入貼上內容</button>
+      <button class="btn-ghost" onclick="resetGame()" style="color:#ffb3b3;border-color:#7a2b2b">🗑 清空重來</button>
+    </div>
+    <div class="hr"></div>
+    <div class="small">存檔碼長度：${json.length} 字元 · 版本 v2</div>`;
+  document.getElementById("infoModal").classList.add("show");
+}
+function copySave(){
+  const el = document.getElementById("saveBox");
+  el.select();
+  try{ document.execCommand("copy"); toast("✅ 已複製，貼去備忘錄保存"); }catch(e){ toast("請長按文字全選複製"); }
+}
+function downloadSave(){
+  const json = JSON.stringify(save);
+  const blob = new Blob([json], {type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "植物打機王-存檔-"+todayKey()+".json";
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  toast("⬇️ 已下載存檔檔");
+}
+function doImport(){
+  const txt = document.getElementById("saveBox").value.trim();
   try{
-    ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-    const o=ac.createOscillator(),g=ac.createGain();
-    o.type="triangle";o.frequency.value=f;
-    g.gain.setValueAtTime(.08,ac.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);
-    o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d);
+    const obj = JSON.parse(txt);
+    if(!obj || typeof obj !== "object" || !obj.dim) throw new Error("格式唔啱");
+    save = Object.assign(blankSave(), obj);
+    persist(); updateHeader(); renderMap(); closeInfo();
+    toast("✅ 存檔已匯入");
+  }catch(e){
+    toast("❌ 內容唔係有效存檔");
+  }
+}
+function resetGame(){
+  if(!confirm("確定清空全部進度？建議先下載備份。")) return;
+  save = blankSave(); persist(); updateHeader(); renderMap(); closeInfo();
+  showScreen("mapScreen");
+  toast("已清空，由第1關重新開始");
+}
+function closeInfo(){ document.getElementById("infoModal").classList.remove("show"); }
+
+/* ================= 提示与音效 ================= */
+let toastTimer;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove("show"), 1600);
+}
+let audioCtx;
+function beep(freq, dur){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext||window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = "triangle"; osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime+dur);
   }catch(e){}
 }
-head();drawMap();
+
+/* ================= 初始化 ================= */
+persist();
+updateHeader();
+renderMap();
 </script>
 </body>
 </html>
